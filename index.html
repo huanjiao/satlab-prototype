@@ -572,6 +572,149 @@
     #clock {
       color: #1243bd;
     }
+
+    body {
+      color: #211e38;
+      font-family: "Space Grotesk", Arial, sans-serif;
+      background: #fffefa;
+    }
+    .wrap {
+      width: min(1180px, 91%);
+    }
+    header {
+      background: white;
+    }
+    .logo span,
+    nav a[aria-current],
+    a:hover,
+    .link,
+    small {
+      color: #5731c5;
+    }
+    .logo rect {
+      fill: #633dea;
+    }
+    .btn,
+    button,
+    select,
+    input {
+      border-radius: 30px;
+      border-color: #d5d1df;
+    }
+    .primary,
+    .primary:hover {
+      background: #5632d1;
+      color: white;
+      border-color: #5632d1;
+    }
+    .primary:hover {
+      background: #3d219c;
+    }
+    .browse {
+      padding-top: 28px;
+    }
+    .welcome {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      align-items: center;
+      background: #ffea99;
+      border-radius: 28px;
+      padding: 34px 4%;
+      margin-bottom: 42px;
+    }
+    .welcome h1 {
+      font-size: clamp(44px, 4.6vw, 66px);
+      line-height: 0.99;
+      letter-spacing: -0.065em;
+    }
+    .welcome p {
+      color: #36324e;
+      max-width: 435px;
+      font-size: 17px;
+      margin: 16px 0 21px;
+    }
+    .welcome svg {
+      width: 100%;
+    }
+    .welcome .btn {
+      border: 0;
+    }
+    .welcome .primary {
+      background: #211e38;
+    }
+    .browse .head {
+      margin-bottom: 20px;
+    }
+    #filters {
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    #filters button {
+      padding: 9px 19px;
+    }
+    .card,
+    .panel {
+      border: 1px solid #e1dfeb;
+      border-radius: 21px;
+    }
+    .card:hover {
+      border-color: #6947ce;
+      box-shadow: 0 9px 18px #21184012;
+    }
+    .cover {
+      height: 182px;
+    }
+    .cover svg {
+      width: 100%;
+      height: 100%;
+    }
+    .cover b {
+      top: 13px;
+      left: 13px;
+      background: white;
+      color: #211e38;
+    }
+    .inside {
+      padding: 22px;
+    }
+    .inside span {
+      font-size: 22px;
+    }
+    .panel h3 {
+      margin-top: 15px;
+    }
+    h3 + details,
+    details + h3 {
+      margin-top: 25px;
+    }
+    @media (max-width: 760px) {
+      .welcome {
+        grid-template-columns: 1fr;
+        padding: 26px 20px 12px;
+        margin-bottom: 26px;
+      }
+      .welcome svg {
+        max-height: 165px;
+        margin: 10px auto 0;
+      }
+      .welcome .btn {
+        padding: 12px 10px;
+        font-size: 14px;
+      }
+      .welcome p {
+        font-size: 16px;
+      }
+      .browse {
+        padding-top: 14px;
+      }
+      #filters button {
+        padding: 9px 13px;
+        font-size: 14px;
+      }
+      .welcome h1 {
+        font-size: clamp(35px, 10vw, 53px);
+      }
+    }
   </style>
   <header>
     <div class="wrap row">
@@ -608,7 +751,7 @@
   <main id="app" tabindex="-1"></main>
   <footer>
     <strong>SATLAB · QuizBank</strong> Design preview
-    <a href="#courses">Course Center</a><a href="#help">Study Guide & FAQ</a
+    <a href="#courses">Course Center</a><a href="#guide">Study Guide & FAQ</a
     ><a href="#contact">Contact</a
     ><a href="https://www.satlab.us/">Sign in on SATLAB ↗</a>
   </footer>
@@ -732,29 +875,51 @@
     const link = (to, label, cl = "btn primary") =>
       '<a class="' + cl + '" href="#' + to + '">' + label + "</a>";
     const mode = (i) => (i === 1 ? "Self-paced" : "Live");
-    function art(i) {
-      const bg = [
-        "#b8dafa",
-        "#c8ecd8",
-        "#ffe59b",
-        "#e4d5ff",
-        "#ffd0c0",
-        "#c8ecd8",
-        "#b8dafa",
-      ][i];
-      const drawings = [
-        '<path d="M70 91H240M144 1V145" stroke-width="2"/><path d="M84 6Q144 220 211 6" stroke="#154ee3" stroke-width="5"/><circle cx="112" cy="84" r="6" fill="#ffdc4a"/><circle cx="182" cy="80" r="6" fill="#ffdc4a"/>',
-        '<g transform="rotate(9 153 75)"><rect x="93" y="12" width="117" height="137" rx="6" fill="#fff"/><path d="M110 42H166M110 62H191M110 79H191M110 96H191M110 113H154" stroke-width="4"/><path d="M106 79h72" stroke="#ffcf21" stroke-opacity=".67" stroke-width="14"/><path d="M170 109l9 9 29-33" stroke="#1553da" stroke-width="6"/></g>',
-        '<path d="M66 115L193 21V115Z" fill="#fff9df"/><path d="M173 115V95H193M95 94Q104 99 104 115"/><path d="M65 115L193 21" stroke="#174bdf" stroke-width="5"/><text x="131" y="58" font-size="23" stroke="none" fill="#12285a" font-style="italic">x</text>',
+    const colors = [
+      "#a995ff",
+      "#77dfbb",
+      "#ffae81",
+      "#ffdd67",
+      "#9fd6ff",
+      "#f9aace",
+      "#b2e582",
+    ];
+    function sketch(k) {
+      let pics = [
+        '<g transform="rotate(-12)"><rect x="-52" y="-63" width="112" height="137" rx="9" fill="#25204a"/><rect x="-58" y="-69" width="112" height="137" rx="9" fill="white"/><path d="M-39-45H29M-39-33H7"/><path d="M-14 29V-14M-38 16H30M-37-12Q-9 63 28-16" fill="none" stroke="#6942db"/><path d="M-36 46h58" stroke="#ff8464" stroke-width="10"/></g><g transform="translate(55 8) rotate(32)"><path d="M-10-63H10V44L0 68-10 44Z" fill="#ffdf47"/><path d="M-10-51H10M-10 44H10M0 44V-51"/><path d="M-5 57H5L0 68Z"/></g>',
+        '<g transform="rotate(8)"><path d="M-80-38H80V56H-80Z" fill="#1b3d33"/><path d="M-73-54Q-32-62 0-39Q35-62 73-54V39Q30 31 0 50Q-41 32-73 39ZM0-39V50" fill="#fffdf3"/><path d="M-57-28l37 7M-57-10l37 7M-57 8l37 7M17-22l38-8M17-4l38-8M17 14l38-8"/><path d="M28-52v43l11-13 10 8v-44" fill="#ff7454"/></g>',
+        '<g transform="rotate(-9)"><rect x="-58" y="-61" width="118" height="125" rx="13" fill="#6857db"/><rect x="-58" y="-61" width="118" height="28" rx="10" fill="#fff"/><path d="M-30-71v22M30-71v22"/><circle cy="14" r="37" fill="#ffdc4c"/><path d="M-17 15l12 12 24-30" stroke-width="8" fill="none"/></g>',
+        '<g transform="rotate(12)"><path d="M-78 55L0-70L78 55Z" fill="#fc865a"/><path d="M-28 26L0-18L28 26Z" fill="#fff"/><path d="M-53 39v14M-36 43v10M-18 39v14M0 43v10M18 39v14M36 43v10M53 39v14"/><circle cx="49" cy="-34" r="26" fill="#a08aff"/></g>',
+        '<g transform="rotate(-12)"><rect x="-51" y="-68" width="105" height="137" rx="15" fill="#ffcb45"/><rect x="-35" y="-50" width="74" height="32" rx="5" fill="white"/><path d="M-31 1h8M0 1h8M28 1h8M-31 23h8M0 23h8M28 23h8M-31 45h8M0 45h8M28 45h8" stroke-width="10"/></g>',
+        '<path d="M-64-32L0-68L64-32V32L0 68L-64 32Z" fill="#ffe379"/><path d="M0 3L64-32V32L0 68Z" fill="#8377e9"/><path d="M0 3L-64-32V32L0 68Z" fill="#fff"/><path d="M-32-50L32-14V50M32-50L-32-14V50M-64 0L0 36L64 0" fill="none"/>',
+        '<g transform="rotate(15)"><circle r="64" fill="#fff"/><path d="M0 0V-64A64 64 0 0 1 64 0Z" fill="#ff8466"/><path d="M0 0L64 0A64 64 0 0 1-64 0Z" fill="#9f88ff"/><path d="M0 0L-44-46M0 0V64"/></g>',
       ];
       return (
-        '<div class="cover" style="--bg:' +
-        bg +
-        '"><svg viewBox="0 0 260 145" aria-hidden="true"><g stroke="#132c57" stroke-width="3" fill="none">' +
-        drawings[i % 3] +
-        "</g></svg><b>" +
-        mode(i) +
-        "</b></div>"
+        '<g stroke="#201e37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+        pics[k] +
+        "</g>"
+      );
+    }
+    function art(i) {
+      return `<div class="cover" style="background:${colors[i]}!important"><svg viewBox="0 0 360 185" aria-hidden="true"><circle cx="189" cy="94" r="83" fill="#fff" opacity=".21"/><path d="M46 97l6 17 18 5-18 5-6 17-6-17-18-5 18-5zM290 18l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/><path d="M278 135l10 13 11-16 12 14 12-19" fill="none" stroke="#211f35" stroke-width="4"/><g transform="translate(184 95)">${sketch(i)}</g></svg><b>${mode(i)}</b></div>`;
+    }
+    const home =
+      () => `<div class="wrap section browse"><div class="welcome"><div><h1>Practice smart,<br>learn fast.</h1><p>Prepare for the Digital SAT, SSAT, or state tests with self-paced practice and live courses.</p><div class="row">${link("quiz/0", "Try SAT practice →")}${link("exam/0", "Take a mock exam", "btn")}</div></div><svg viewBox="0 0 490 270" aria-hidden="true"><path fill="#ffca39" d="M40 172Q114-10 254 25T464 186Q422 257 313 223T40 172"/><g transform="translate(115 131) rotate(-14) scale(1.17)">${sketch(4)}</g><g transform="translate(357 105) rotate(18) scale(1.19)">${sketch(3)}</g><g transform="translate(234 167) rotate(-11) scale(1.4)">${sketch(1)}</g><path d="M221 53l12-33M243 61l24-23M196 48l-5-24M400 204l14 16 11-24 18 14 6-24" stroke="#24203a" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
+<div class="head"><h2>Explore courses</h2>${link("courses", "Search & sort →", "link")}</div><div class="actions" id="filters">${["All courses", "Digital SAT", "SSAT", "State tests", "Live", "Self-paced"].map((v, j) => act(v, "choose(" + j + ")", j ? "" : "primary")).join("")}</div><div id="shelf" aria-live="polite">${grid([0, 1, 2, 3, 4, 5, 6])}</div><div class="panel"><h3>Ready to start learning?</h3><p>Choose a question set and check each answer as you go.</p>${link("practice", "Open Question Bank")}</div></div>`;
+    function choose(j) {
+      document.querySelectorAll("#filters button").forEach((b, k) => {
+        b.className = k === j ? "primary" : "";
+        b.setAttribute("aria-pressed", k === j);
+      });
+      document.querySelector("#shelf").innerHTML = grid(
+        [
+          [0, 1, 2, 3, 4, 5, 6],
+          [0],
+          [1, 2],
+          [3, 4, 5, 6],
+          [0, 2, 3, 4, 5, 6],
+          [1],
+        ][j],
       );
     }
     function card(i) {
@@ -774,47 +939,6 @@
     }
     const grid = (ids) =>
       '<div class="grid">' + ids.map(card).join("") + "</div>";
-    function preview() {
-      return (
-        '<div class="paper"><div class="row"><strong>1</strong> Digital SAT &nbsp; / &nbsp; Math</div><p>If 4(x − 3) = 2x + 10, what is the value of <i>x</i>?</p>' +
-        sat[0][2]
-          .map(
-            (o, k) =>
-              '<button onclick="checkSample(' +
-              k +
-              ')"><b>' +
-              "ABCD"[k] +
-              "</b>" +
-              o +
-              "</button>",
-          )
-          .join("") +
-        '<div id="feedback" role="status">Select an answer to check your work.</div></div>'
-      );
-    }
-    function checkSample(k) {
-      document.querySelectorAll(".paper button").forEach((el, j) => {
-        el.className = j === 2 ? "good" : j === k ? "bad" : "";
-        el.setAttribute("aria-pressed", j === k);
-      });
-      document.getElementById("feedback").textContent =
-        (k === 2 ? "Correct! " : "The answer is C. ") + sat[0][4];
-    }
-    const home = () =>
-      '<div class="hero"><div class="wrap"><div class="copy"><h1>Digital SAT<br><em>practice</em> lab</h1><p>Work through Math and Reading and Writing questions, review your mistakes, and track your progress.</p><div class="row">' +
-      link("quiz/0", "Try SAT practice →") +
-      link("courses", "Explore courses", "btn") +
-      "</div></div>" +
-      preview() +
-      '</div></div><div class="wrap section"><div class="head"><h2>Featured courses</h2>' +
-      link("courses", "View all 7 →", "link") +
-      "</div>" +
-      grid([0, 1, 2]) +
-      '<div class="panel"><h3>Preparing for a state test?</h3><p>Choose your grade to see the exam course and try a sample.</p><div class="row">' +
-      [3, 4, 5, 6]
-        .map((i) => link("course/" + i, "Grade " + i, "btn"))
-        .join("") +
-      "</div></div></div>";
     const answers = (i) => saved[i] || [];
     const score = (i) =>
       answers(i).filter((a, j) => a === sets[i][j][3]).length;
@@ -1347,6 +1471,52 @@
       );
     }
 
+    const original = [
+      [
+        "https://www.satlab.us/live-course?id=51",
+        "This course is designed to help students prepare for the Digital SAT through full-length practice examinations. Students will become familiar with the Digital SAT format, timing, question types, and testing environment while tracking their progress throughout the course.",
+        "0 Chapters \u00b7 344 Questions \u00b7 Advanced \u00b7 22 enrolled",
+        "Mr.Math \u00b7 Lead Instructor \u00b7 3 courses",
+      ],
+      [
+        "https://www.satlab.us/course?id=49",
+        "SSAT Upper practice: verbal and quantitative videos and section drills",
+        "2 Chapters \u00b7 78 Questions \u00b7 Intermediate \u00b7 7 enrolled",
+        "Mr.Math \u00b7 Lead Instructor \u00b7 3 courses",
+      ],
+      [
+        "https://www.satlab.us/live-course?id=50",
+        "SSAT Upper exam course: Fixed/Flex mocks, homework, and scoring",
+        "2 Chapters \u00b7 79 Questions \u00b7 Intermediate \u00b7 16 enrolled",
+        "Ms.English \u00b7 Lead Instructor \u00b7 3 courses",
+      ],
+      [
+        "https://www.satlab.us/live-course?id=53",
+        "State Test - Grade 3",
+        "0 Chapters \u00b7 312 Questions \u00b7 Beginner \u00b7 7 enrolled",
+        "Ms. A \u00b7 Lead Instructor \u00b7 2 courses",
+      ],
+      [
+        "https://www.satlab.us/live-course?id=54",
+        "State Test - Grade 4",
+        "0 Chapters \u00b7 288 Questions \u00b7 Beginner \u00b7 6 enrolled",
+        "Ms. Harsimar \u00b7 Lead Instructor \u00b7 2 courses",
+      ],
+      [
+        "https://www.satlab.us/live-course?id=56",
+        "State Test - Grade 5",
+        "0 Chapters \u00b7 247 Questions \u00b7 Beginner \u00b7 3 enrolled",
+        "Ms. Angie \u00b7 Lead Instructor \u00b7 3 courses",
+      ],
+      [
+        "https://www.satlab.us/live-course?id=55",
+        "State Test - Grade 6",
+        "0 Chapters \u00b7 348 Questions \u00b7 Intermediate \u00b7 5 enrolled",
+        "Ms. Alice \u00b7 Lead Instructor \u00b7 4 courses",
+      ],
+    ];
+    const guide =
+      '<h2>QuizBank study guide</h2><p>These instructions describe the original SATLAB service. The preview saves your work on this device only.</p><details><summary>Quick Start</summary><p>Welcome to QuizBank! Follow these steps to start your learning journey.<br><br>1<br>Create Account<br><br>Click the &quot;Sign Up&quot; button in the top right corner of the navigation bar and fill in the required information.<br><br>Enter email and password<br>Verify email address<br>Complete personal information<br>2<br>Choose Courses<br><br>Browse the course list and select courses that suit you based on category and difficulty.<br><br>View course details and chapters<br>Check the number of questions included<br>Click &quot;Start Learning&quot; to join the course<br>3<br>Study Chapters<br><br>Learn in chapter order and complete practice questions for each chapter.<br><br>Review course content<br>Complete chapter exercises<br>Take study notes<br>4<br>Take Exams<br><br>After completing course study, take the corresponding exam to test your mastery.<br><br>Select exam mode<br>Answer questions and submit<br>View scores and explanations</p></details><details><summary>Browse Courses</summary><p>Learn how to find and select the right courses for you.<br><br>Search Courses<br><br>Use the search box to quickly find courses you are interested in, supporting course name and tag searches.<br><br>Tips:<br><br>Use keywords to search<br>Try different search terms<br>Filter by Category<br><br>Filter courses by category, difficulty level, number of questions, and other criteria.<br><br>Tips:<br><br>Combine multiple filter conditions<br>Click reset to clear all filters<br>Sort Function<br><br>Sort courses by popularity, newest, or number of questions to find the most suitable course.<br><br>Tips:<br><br>Sort by popularity to find popular courses<br>Sort by question count for systematic learning<br>Course Details<br><br>View detailed course information including course introduction, chapter list, and instructor information.<br><br>Tips:<br><br>Preview chapters to understand content<br>Read other students&#x27; reviews</p></details><details><summary>Exam System</summary><p>Master all exam system features for efficient test completion.<br><br>\u23f0<br>Exam Timer<br><br>The countdown is displayed at the top to help you allocate time reasonably.<br><br>\ud83d\udd14<br>Time Alert: Prominent reminder when 5 minutes remain<br>\u23f8\ufe0f<br>Pause Function: Some exams support pausing<br>\ud83d\udccb<br>Answer Sheet<br><br>Clearly displays the status of all questions for easy navigation.<br><br>\u2705<br>Answered: Green mark for completed questions<br>\u2b50<br>Marked: Yellow mark for questions needing review<br>\u26aa<br>Unanswered: Gray indicates not yet answered<br>\ud83d\udca1<br>Auxiliary Functions<br><br>Provides bookmark, notes, feedback and other features to help you learn.<br><br>\u2764\ufe0f<br>Bookmark: Add important questions to favorites<br>\ud83d\udcdd<br>Add Notes: Record problem-solving approaches and key points<br>\ud83d\udea9<br>Report Issue: Provide feedback if you find errors<br>\ud83d\udd0d<br>View Answer<br><br>In practice mode, you can view correct answers and detailed explanations.<br><br>\ud83d\udc41\ufe0f<br>Show Answer: Click button to view correct option<br>\ud83d\udcd6<br>Detailed Explanation: Read problem-solving approaches<br>\ud83c\udfaf Exam Tips<br>Quickly review all questions first to assess overall difficulty<br>Complete easier questions first to secure basic points<br>Use the notes feature to record problem-solving approaches<br>Mark uncertain questions for later review<br>Check answer sheet before submitting to ensure no omissions</p></details><details><summary>Personal Center</summary><p>Manage your learning data and personal information.<br><br>\ud83d\udcda<br>My Courses<br><br>View all courses you are studying and track learning progress.<br><br>View progress<br>Continue learning<br>Check completion status<br>\u2764\ufe0f<br>My Favorites<br><br>Manage bookmarked courses and questions for quick access.<br><br>Bookmark courses<br>Bookmark questions<br>Remove bookmarks<br>\ud83d\udcdd<br>My Notes<br><br>Manage all study notes with support for editing and searching.<br><br>Edit notes<br>Delete notes<br>Sort by course<br>\u274c<br>Wrong Questions<br><br>Automatically collect incorrect questions for targeted review to improve scores.<br><br>View wrong questions<br>Practice again<br>Mark as mastered<br>\ud83d\udcca<br>Test History<br><br>View all exam records and scores, analyze learning situation.<br><br>View scores<br>Review mistakes<br>Retake exam<br>\u2699\ufe0f<br>Account Settings<br><br>Modify personal information, password, notification settings, etc.<br><br>Update info<br>Change password<br>Notification settings</p></details><details><summary>Study Tools</summary><p>Leverage these study tools to boost your learning efficiency.<br><br>\ud83d\udcdd<br>Note Tool<br><br>Record important knowledge points and insights during learning.<br><br>How to Use:<br>Click &quot;Add Note&quot; button on question page<br>Enter note content, supports rich text format<br>After saving, view all notes in personal center<br>Supports filtering notes by course and chapter<br>\u2b50<br>Bookmark Function<br><br>Bookmark important courses and questions to build your personal knowledge base.<br><br>How to Use:<br>Click the bookmark icon on course or question<br>Bookmarked content appears in personal center<br>Add tags to categorize bookmarks<br>Supports batch bookmark management<br>\u274c<br>Wrong Question Book<br><br>System automatically organizes wrong questions for targeted review.<br><br>How to Use:<br>Incorrect questions automatically added to collection<br>View wrong questions by course or topic<br>Practice wrong questions again<br>Mark mastered questions<br>\ud83d\udcca<br>Learning Analytics<br><br>View detailed learning data and progress statistics.<br><br>How to Use:<br>View learning statistics in personal center<br>Analyze mastery of each subject<br>Check study duration and completion rate<br>Adjust study plan based on data</p></details><h3>Frequently asked questions</h3><details><summary>How do I start learning a course?</summary><p>Find the course you are interested in on the course list page, click to enter the course details page, then click the &quot;Start Learning&quot; button. The system will automatically save your learning progress.</p></details><details><summary>Will the exam auto-submit when time runs out?</summary><p>Yes, when the exam countdown ends, the system will automatically submit your answers. It is recommended to check and manually submit in advance when you have sufficient time.</p></details><details><summary>Can I modify submitted answers?</summary><p>Once an exam is submitted, answers cannot be modified. In practice mode, you can modify answers and resubmit at any time.</p></details><details><summary>How do I view exam scores and explanations?</summary><p>After submitting the exam, the system will immediately display your score. You can view detailed score reports and explanations for each question in the &quot;Test History&quot; section of your personal center.</p></details><details><summary>How long are notes saved?</summary><p>Your notes are permanently saved in your account unless you manually delete them. It is recommended to regularly organize and back up important notes.</p></details><details><summary>How do I report question errors?</summary><p>Click the &quot;Report Issue&quot; button on the question page, select the issue type and describe the specific situation. We will review and handle your feedback as soon as possible.</p></details><details><summary>Can I study on multiple devices?</summary><p>Yes! Your learning progress will automatically sync to the cloud, and you can continue learning on any device by logging into your account.</p></details><details><summary>How do I modify personal information and password?</summary><p>Go to the personal center, click the &quot;Settings&quot; tab, and make modifications in the &quot;Personal Information&quot; or &quot;Change Password&quot; sections. You will need to log in again after changing your password.</p></details><h3>Contact and access</h3><p>How do I reset my password?<br><br>Visit the login page and click &quot;Forgot Password&quot; to receive a reset link.<br><br>How to get courses?<br><br>You can contact the customer service information above to obtain courses.<br><br>Do you offer corporate training?<br><br>Contact us for custom enterprise solutions.</p><a class="btn" href="#contact">Contact support</a><h3>Source pages</h3><p>Public listings and statistics as displayed on SATLAB at capture time. Counts may differ between the homepage and course catalog. These figures have not been independently verified.</p><details><summary>QuizBank homepage</summary><p>Practice Smart, Learn Fast<br><br>Access thousands of questions with intelligent learning paths to master every concept efficiently<br><br>500K+<br>Active Users<br>1,000+<br>Courses<br>100K+<br>Questions<br>98%<br>Satisfaction<br>Popular Categories<br><br>Choose your area of interest and start learning<br><br>View All<br>4 Courses<br>Per Question<br><br>Per Question<br><br>View Live Courses<br>2 Courses<br>SSAT<br><br>DSAT<br><br>View Live Courses<br>0 Courses<br>Single Row Score<br><br>Row Score conversion exam courses<br><br>View Live Courses<br>0 Courses<br>DSAT Past Exams<br><br>DSAT Past Exams<br><br>View Live Courses<br>0 Courses<br>State Test Prep - Grade 3<br><br>State Test Prep - Grade 3<br><br>View Live Courses<br>0 Courses<br>State Test Prep - Grade 4<br><br>State Test Prep - Grade 4<br><br>View Live Courses<br>Featured Courses<br><br>Intelligently recommended based on your learning progress<br><br>Live<br>SSAT<br>\u00b7<br>0 / 3 exams<br>DSAT Past Exams<br><br>This course is designed to help students prepare for the Digital SAT through full-length practice examinations. Students will become familiar with the Digital SAT format, timing, question types, and testing environment while tracking their progress throughout the course.<br><br>0% Exams<br>Enter \u2192<br>Live<br>SSAT<br>\u00b7<br>0 / 5 exams<br>SSAT Upper Level<br><br>SSAT Upper exam course: Fixed/Flex mocks, homework, and scoring<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 3<br><br>State Test - Grade 3<br><br>0% Exams<br>Enter \u2192<br>Ready to Start Learning?<br><br>Join us and begin your journey to efficient learning<br><br>Get Started</p></details><details><summary>Self-paced catalog</summary><p>Browse Courses<br><br>Explore our comprehensive course library and start your learning journey<br><br>Filters<br>Category<br>SSAT<br>1<br>Single Row Score<br>0<br>Per Question<br>0<br>DSAT Past Exams<br>0<br>State Test Prep - Grade 3<br>0<br>State Test Prep - Grade 4<br>0<br>State Test Prep - Grade 6<br>0<br>Level<br>Beginner<br>0<br>Intermediate<br>1<br>Advanced<br>0<br>Clear All Filters<br>1 courses found<br>Sort by:<br>Most Popular<br>Newest<br>Most Questions<br>Intermediate<br>SSAT<br>\u00b7<br>78 Questions<br>SSAT Upper Practice<br><br>SSAT Upper practice: verbal and quantitative videos and section drills<br><br>7+ Learning<br>Enter \u2192<br>Total 1<br>1<br>10/page<br>Go to</p></details><details><summary>Live catalog</summary><p>Live Courses<br><br>Browse exam courses: mock exams, homework, practice, and score dashboard<br><br>Filters<br>Category<br>Per Question<br>4<br>SSAT<br>2<br>Single Row Score<br>0<br>DSAT Past Exams<br>0<br>State Test Prep - Grade 3<br>0<br>State Test Prep - Grade 4<br>0<br>State Test Prep - Grade 6<br>0<br>Clear All Filters<br>6 courses found<br>Sort by:<br>Most Popular<br>Newest<br>Highest Progress<br>Live<br>SSAT<br>\u00b7<br>0 / 3 exams<br>DSAT Past Exams<br><br>This course is designed to help students prepare for the Digital SAT through full-length practice examinations. Students will become familiar with the Digital SAT format, timing, question types, and testing environment while tracking their progress throughout the course.<br><br>0% Exams<br>Enter \u2192<br>Live<br>SSAT<br>\u00b7<br>0 / 5 exams<br>SSAT Upper Level<br><br>SSAT Upper exam course: Fixed/Flex mocks, homework, and scoring<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 3<br><br>State Test - Grade 3<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 4<br><br>State Test - Grade 4<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 6<br><br>State Test - Grade 6<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 5<br><br>State Test - Grade 5<br><br>0% Exams<br>Enter \u2192</p></details><details><summary>Contact information</summary><p>Get In Touch<br><br>We&#x27;d love to hear from you. Send us a message and we&#x27;ll respond as soon as possible.<br><br>Send us a message<br>First Name<br>Last Name<br>Email<br>Subject<br>Message<br>Send Message<br>Contact Information<br><br>Fill out the form and our team will get back to you within 24 hours.<br><br>Email<br><br>Phone<br><br>+1 (718) 313-3888<br><br>Office<br><br>144-25 Sanford Ave,<br>Flushing, NY 11355<br><br>Business Hours<br><br>Monday - Friday: 9am - 6pm Saturday - Sunday: Closed<br><br>Quick Questions<br>How do I reset my password?<br><br>Visit the login page and click &quot;Forgot Password&quot; to receive a reset link.<br><br>How to get courses?<br><br>You can contact the customer service information above to obtain courses.<br><br>Do you offer corporate training?<br><br>Contact us for custom enterprise solutions.</p></details><details><summary>Site directory</summary><p>Course Center<br>Question Bank<br>Learning Plans<br>Resources<br>Help Center<br>Study Guide<br>FAQ<br>Company<br>About Us<br>Careers<br>Contact<br>Follow Us<br>Twitter<br>Facebook<br>LinkedIn<br>\u00a9 2026 QuizBank. All rights reserved.</p></details>';
     function render() {
       clearInterval(timer);
       let [page, id, num] = location.hash.slice(1).split("/"),
@@ -1373,7 +1543,24 @@
           " in full course</p><h2>" +
           c[0] +
           "</h2><p>" +
-          c[2] +
+          original[i][1] +
+          "</p><p>" +
+          original[i][2] +
+          "</p><p>" +
+          original[i][3] +
+          "</p>" +
+          (i === 1 || i === 2
+            ? "<details><summary>Course chapters</summary><p>Verbal Reasoning<br>Analogies · 10 questions · Video<br>Synonyms · 10 questions" +
+              (i === 1 ? " · Video" : "") +
+              "</p><p>Quantitative Reasoning<br>Number Concepts · " +
+              (i === 1
+                ? "10 questions"
+                : "0 questions<br>Algebra & Geometry · 0 questions") +
+              '</p><a class="link" href="' +
+              original[i][0] +
+              '">Open full course ↗</a></details>'
+            : "") +
+          "<p>" +
           "</p><h3>Practice preview</h3><p>" +
           sets[i].length +
           " original sample questions · " +
@@ -1381,10 +1568,9 @@
           '</p><div class="row">' +
           start(i) +
           link("exam/" + i, "Try mock exam", "btn") +
-          '<a class="btn" href="https://www.satlab.us/' +
-          (i === 0
-            ? 'live-course?id=51">SATLAB exams ↗</a>'
-            : (i === 1 ? "courses" : "live-courses") + '">Full catalog ↗</a>') +
+          '<a class="btn" href="' +
+          original[i][0] +
+          '">Open on SATLAB ↗</a>' +
           "</div></div>";
       else if (page === "quiz" && c)
         body = '<div class="panel">' + quiz(i, Number(num)) + "</div>";
@@ -1473,6 +1659,13 @@
       if (page === "help")
         body +=
           "<details><summary>Mock exams and homework</summary>Open a course and choose Mock exam or Homework. Select numbered buttons to switch questions. Mark any you want to revisit, then open Review & submit. Homework is untimed. Mock exams submit at zero, or when you reopen an expired session.</details><details><summary>Notes, favorites and progress</summary>Save a course or question with the star. Use My Account for notes, mistakes, test history and weekly targets. These stay on this browser only. Clearing site data removes them.</details>";
+      if (page === "guide") body = guide;
+      if (page === "help")
+        body =
+          '<div class="actions">' +
+          link("guide", "Full SATLAB guide & FAQ →") +
+          "</div>" +
+          body;
       app.innerHTML = body
         ? '<div class="wrap section ' +
           (catalog ? "" : "narrow") +
