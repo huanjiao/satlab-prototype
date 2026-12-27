@@ -715,6 +715,111 @@
         font-size: clamp(35px, 10vw, 53px);
       }
     }
+
+    .welcome {
+      padding: 20px 4%;
+      background: #ffea97;
+    }
+    .welcome h1 {
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+    .welcome svg {
+      filter: drop-shadow(2px 5px 0 #6e3b251a);
+    }
+    .welcome select,
+    .welcome button {
+      min-height: 50px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .welcome .primary {
+      color: white;
+      background: #211e38;
+    }
+    .welcome .primary:hover {
+      background: #5030bb;
+    }
+    .welcome select {
+      border-color: #211e38;
+    }
+    .welcome .row {
+      gap: 10px;
+    }
+    .cover svg > g {
+      filter: drop-shadow(4px 5px 0 #23183730);
+    }
+    .cover svg {
+      transition: transform 0.35s cubic-bezier(0.18, 0.76, 0.28, 1);
+    }
+    .card:hover svg {
+      transform: scale(1.06) rotate(-3deg);
+    }
+    .card .inside h3 {
+      letter-spacing: -0.035em;
+    }
+    #filters button:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #015dae;
+      outline-offset: 3px;
+    }
+    ::selection {
+      background: #e3d8ff;
+      color: #231739;
+    }
+    #clock {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 940px) {
+      .welcome select,
+      .welcome button {
+        padding: 9px;
+        font-size: 14px;
+      }
+      .welcome {
+        grid-template-columns: 56% 44%;
+      }
+    }
+    @media (max-width: 760px) {
+      .welcome {
+        grid-template-columns: 1fr;
+        padding: 24px 5% 8px;
+      }
+      .welcome svg {
+        max-height: 176px;
+      }
+      .welcome .row {
+        gap: 6px;
+      }
+      .welcome select {
+        flex: 1;
+        min-width: 100px;
+        width: 40%;
+      }
+      .welcome button {
+        padding: 9px 10px;
+      }
+      .welcome h1 {
+        font-size: clamp(37px, 11vw, 56px);
+      }
+      .welcome p {
+        margin: 12px 0 16px;
+      }
+      .head a {
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 360px) {
+      .welcome select,
+      .welcome button {
+        width: 100%;
+      }
+      .head h2 {
+        font-size: 21px;
+      }
+    }
   </style>
   <header>
     <div class="wrap row">
@@ -751,8 +856,8 @@
   <main id="app" tabindex="-1"></main>
   <footer>
     <strong>SATLAB · QuizBank</strong> Design preview
-    <a href="#courses">Course Center</a><a href="#guide">Study Guide & FAQ</a
-    ><a href="#contact">Contact</a
+    <a href="#quiz/0">Try SAT practice</a><a href="#courses">Course Center</a
+    ><a href="#guide">Study Guide & FAQ</a><a href="#contact">Contact</a
     ><a href="https://www.satlab.us/">Sign in on SATLAB ↗</a>
   </footer>
   <script>
@@ -904,8 +1009,34 @@
       return `<div class="cover" style="background:${colors[i]}!important"><svg viewBox="0 0 360 185" aria-hidden="true"><circle cx="189" cy="94" r="83" fill="#fff" opacity=".21"/><path d="M46 97l6 17 18 5-18 5-6 17-6-17-18-5 18-5zM290 18l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/><path d="M278 135l10 13 11-16 12 14 12-19" fill="none" stroke="#211f35" stroke-width="4"/><g transform="translate(184 95)">${sketch(i)}</g></svg><b>${mode(i)}</b></div>`;
     }
     const home =
-      () => `<div class="wrap section browse"><div class="welcome"><div><h1>Practice smart,<br>learn fast.</h1><p>Prepare for the Digital SAT, SSAT, or state tests with self-paced practice and live courses.</p><div class="row">${link("quiz/0", "Try SAT practice →")}${link("exam/0", "Take a mock exam", "btn")}</div></div><svg viewBox="0 0 490 270" aria-hidden="true"><path fill="#ffca39" d="M40 172Q114-10 254 25T464 186Q422 257 313 223T40 172"/><g transform="translate(115 131) rotate(-14) scale(1.17)">${sketch(4)}</g><g transform="translate(357 105) rotate(18) scale(1.19)">${sketch(3)}</g><g transform="translate(234 167) rotate(-11) scale(1.4)">${sketch(1)}</g><path d="M221 53l12-33M243 61l24-23M196 48l-5-24M400 204l14 16 11-24 18 14 6-24" stroke="#24203a" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
+      () => `<div class="wrap section browse"><div class="welcome" data-drawn><div><h1>Practice smart.<br>Learn fast.</h1><p>Choose your test or grade to find practice questions, live courses, and mock exams.</p><div class="row"><select aria-label="Test or grade" id="pick"><option value="0">Digital SAT</option><option value="ssat">SSAT Upper</option>${[3, 4, 5, 6].map((g) => '<option value="' + g + '">Grade ' + g + " state test</option>").join("")}</select><button class="primary" onclick="goStudy()">Find courses →</button></div></div>
+<svg viewBox="0 0 520 300" role="img" aria-label="A Digital SAT workbook, a pencil and a marked answer sheet" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle r="1.6" cx="3" cy="3" fill="#191635"/></pattern></defs>
+<path fill="#ffcc4e" d="M58 153Q92 25 280 33Q449 29 488 170T210 265Q21 280 58 153"/>
+<path fill="url(#dots)" d="M100 226Q9 119 229 114L484 176Q488 291 100 226"/>
+<g stroke="#1d1931" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(84 46) rotate(-15 100 105)">
+<rect x="0" y="10" width="185" height="223" rx="10" fill="#292343"/><rect y="3" width="181" height="224" rx="9" fill="white"/><path d="M9 221h161" stroke-width="1.5"/>
+<rect width="183" height="214" rx="9" fill="#8667f8"/><path fill="#613de5" d="M13 1h14v212H13z" stroke-width="2"/>
+<path d="M42 24h74" stroke="#fff" stroke-width="4"/><text x="36" y="86" font-size="62" letter-spacing="-4" font-weight="900" fill="white" stroke="none">SAT</text>
+<path d="M42 104h119M42 119h63" stroke-width="3"/><path fill="#bdff95" d="M43 194l34-49 25 24 37-50 23 75Z"/><path d="M43 194h119" stroke-width="3"/></g>
+<g transform="translate(352 150) rotate(14)">
+<rect x="-76" y="-111" width="158" height="215" rx="8" fill="#191733"/><rect x="-81" y="-117" width="158" height="215" rx="8" fill="#fffdf5"/><path d="M-62-92h81M-62-78h38" stroke-width="6"/><path d="M-61-59H54" stroke-width="2"/>
+${Array.from({ length: 4 }, (_, j) => '<g transform="translate(-49 ' + (-32 + 31 * j) + ')"><path d="M-11 0h9"/>' + [0, 1, 2, 3].map((k) => '<circle cx="' + (18 + 26 * k) + '" r="8" stroke-width="2" fill="' + ([2, 0, 3, 1][j] === k ? "#28233f" : "none") + '"/>').join("") + "</g>").join("")}
+<path d="M20-96l14 14 26-35" stroke="#008b65" stroke-width="10" fill="none"/></g>
+<g transform="translate(286 194) rotate(57)"><path d="M-13-112h26V76L0 108-13 76Z" fill="#ff805a"/><path d="M-13 76h26L0 108Z" fill="#ffdfa0"/><path d="M-5 96H5L0 108Z"/><path d="M-13-93h26v13h-26z" fill="white"/><path d="M-5-71V66" stroke-width="3" stroke="#ffd394"/></g>
+<path d="M45 59L21 42M63 42L53 14M38 79L9 77M457 238l16 13 11-25 16 9" fill="none" stroke-width="6"/>
+<path d="M274 8l7 23 22 5-22 6-7 23-7-23-22-6 22-5Z" fill="#fff"/>
+</g></svg></div>
 <div class="head"><h2>Explore courses</h2>${link("courses", "Search & sort →", "link")}</div><div class="actions" id="filters">${["All courses", "Digital SAT", "SSAT", "State tests", "Live", "Self-paced"].map((v, j) => act(v, "choose(" + j + ")", j ? "" : "primary")).join("")}</div><div id="shelf" aria-live="polite">${grid([0, 1, 2, 3, 4, 5, 6])}</div><div class="panel"><h3>Ready to start learning?</h3><p>Choose a question set and check each answer as you go.</p>${link("practice", "Open Question Bank")}</div></div>`;
+    function goStudy() {
+      let v = document.querySelector("#pick").value;
+      if (v === "ssat") {
+        choose(2);
+        document.querySelector("#filters").scrollIntoView();
+        document.querySelector("#filters button:nth-child(3)").focus();
+      } else location.hash = "course/" + v;
+    }
     function choose(j) {
       document.querySelectorAll("#filters button").forEach((b, k) => {
         b.className = k === j ? "primary" : "";
@@ -932,7 +1063,7 @@
           "</h3><p>" +
           c[1] +
           " · " +
-          ["Digital SAT", "SSAT", "SSAT", "Per question"][Math.min(i, 3)] +
+          ["Digital SAT", "SSAT", "SSAT", "State test"][Math.min(i, 3)] +
           "</p></div>",
         "card",
       );
@@ -1659,6 +1790,8 @@
       if (page === "help")
         body +=
           "<details><summary>Mock exams and homework</summary>Open a course and choose Mock exam or Homework. Select numbered buttons to switch questions. Mark any you want to revisit, then open Review & submit. Homework is untimed. Mock exams submit at zero, or when you reopen an expired session.</details><details><summary>Notes, favorites and progress</summary>Save a course or question with the star. Use My Account for notes, mistakes, test history and weekly targets. These stay on this browser only. Clearing site data removes them.</details>";
+      if (page === "course" && i === 0)
+        body = body.replace("Start sample →", "Try SAT practice →");
       if (page === "guide") body = guide;
       if (page === "help")
         body =
