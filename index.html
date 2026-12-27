@@ -2030,6 +2030,37 @@
         padding: 16px;
       }
     }
+    @media (min-width: 941px) {
+      header nav {
+        gap: clamp(12px, 1.7vw, 26px);
+      }
+      header nav a {
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 1190px) {
+      header .contactLink {
+        display: none;
+      }
+      .mobileTutor {
+        display: block;
+      }
+    }
+    @media (min-width: 941px) and (max-width: 1040px) {
+      header nav {
+        gap: 10px;
+      }
+      header nav a {
+        font-size: 13px;
+      }
+    }
+    .prefs p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+    article.panel {
+      margin-top: 16px;
+    }
   </style>
   <header>
     <div class="wrap row">
@@ -2046,9 +2077,9 @@
         >SAT<span>LAB</span></a
       >
       <nav id="nav">
-        <a href="#today">My day</a><a href="#courses">Courses</a
-        ><a href="#practice">Practice</a><a href="#exams">Mock exams</a
-        ><a href="#progress">My progress</a
+        <a href="#today">My day</a><a href="#live">Live Courses</a
+        ><a href="#assignments">Assignments</a><a href="#practice">Practice</a
+        ><a href="#exams">Mock exams</a><a href="#progress">My progress</a
         ><a href="#tutoring" class="mobileTutor">Tutoring</a>
       </nav>
       <div class="row">
@@ -2081,8 +2112,9 @@
   <main id="app" tabindex="-1"></main>
   <footer>
     <a href="#help">Help</a><strong>SATLAB · QuizBank</strong> Design preview
-    <a href="#quiz/0">Try SAT practice</a><a href="#courses">Course Center</a
-    ><a href="#guide">Study Guide & FAQ</a><a href="#contact">Contact</a
+    <a href="#quiz/0">Try SAT practice</a><a href="#self">Self-paced</a
+    ><a href="#courses">Course Center</a><a href="#guide">Study Guide & FAQ</a
+    ><a href="#contact">Contact</a
     ><a href="https://www.satlab.us/">Sign in on SATLAB ↗</a>
   </footer>
   <script>
@@ -2456,6 +2488,14 @@
         '<section class="path"><div class="head"><h3>Up next</h3>' +
         link("courses", "All courses →", "link") +
         "</div>" +
+        (planned().length
+          ? pathRow(
+              "assignments",
+              kindName(planned()[0].kind) + " · " + courses[planned()[0].i][0],
+              "Planned for " + planned()[0].date,
+              2,
+            )
+          : "") +
         (r
           ? pathRow(r.kind + "/" + r.i, "Resume " + r.kind, courses[r.i][0], 2)
           : "") +
@@ -2517,65 +2557,98 @@
       );
     }
     let guideStep = 0,
-      who = 0,
       goal = 0;
-    const questions = [
-      "Who’s looking for test prep?",
-      "Which test are you preparing for?",
-      "Choose a grade",
-      "What would help most?",
-    ];
-    const trackName = () =>
-      goal === 0 ? "Digital SAT" : goal === 1 ? "SSAT Upper" : "Grade " + goal;
     function finder() {
-      let options = [
-        [
-          "I’m a student",
-          "I’m a parent or guardian",
-          "I’m helping someone else",
-        ],
+      const titles = [
+        "Which test are you preparing for?",
+        "Which grade are you in?",
+        "What would you like to do?",
+      ];
+      const choices = [
         ["Digital SAT", "SSAT Upper", "State tests"],
         ["Grade 3", "Grade 4", "Grade 5", "Grade 6"],
-        ["Try practice questions", "Take a timed mock exam", "Compare courses"],
+        ["Try a daily challenge", "Take a mock exam", "Explore my courses"],
       ][guideStep];
-      if (guideStep === 3 && who)
-        options = [
-          "Explore the course",
-          "Preview the practice",
-          "Plan a consultation",
-        ];
-      return `<div class="findInner"><div class="stage"><span>${guideStep === 0 ? "Course finder" : guideStep === 1 ? "Choose a test" : guideStep === 2 ? "State tests" : trackName()}</span>${guideStep ? act("← Back", "previousChoice()") : "<span>1 / 3</span>"}</div><h2>${guideStep === 1 && who ? "Which test does the student need?" : questions[guideStep]}</h2>${options.map((o, k) => act(o + '<span aria-hidden="true">→</span>', "selectChoice(" + k + ")", "pick")).join("")}</div>`;
+      return `<div class="findInner"><div class="stage"><span>${guideStep === 0 ? "Course finder" : guideStep === 1 ? "State tests" : tracks[goal]}</span>${guideStep ? act("← Back", "previousChoice()") : "<span>Step 1</span>"}</div><h2>${titles[guideStep]}</h2>${choices.map((v, k) => act(v + '<span aria-hidden="true">→</span>', "selectChoice(" + k + ")", "pick")).join("")}</div>`;
     }
     function refreshFinder() {
-      document.querySelector("#finder").innerHTML = finder();
-      document.querySelector("#finder").focus({ preventScroll: true });
+      const f = document.querySelector("#finder");
+      f.innerHTML = finder();
+      f.focus({ preventScroll: true });
     }
     function previousChoice() {
-      guideStep = guideStep === 3 && goal < 3 ? 1 : guideStep - 1;
+      guideStep = guideStep === 2 && goal >= 3 ? 1 : 0;
       refreshFinder();
     }
     function selectChoice(k) {
       if (guideStep === 0) {
-        who = k;
-        guideStep = 1;
-      } else if (guideStep === 1) {
         goal = k;
-        guideStep = k === 2 ? 2 : 3;
-      } else if (guideStep === 2) {
+        guideStep = k === 2 ? 1 : 2;
+      } else if (guideStep === 1) {
         goal = k + 3;
-        guideStep = 3;
+        guideStep = 2;
       } else {
         db.track = goal;
         save();
         guideStep = 0;
-        location.hash = (
-          who
-            ? ["course/" + goal, "today", "tutoring"]
-            : ["today", "exam/" + goal, "match"]
-        )[k];
+        location.hash = ["today", "exam/" + goal, "match"][k];
         return;
       }
       refreshFinder();
+    }
+    const planned = () =>
+      Object.values(db.planned || {}).sort((a, b) =>
+        a.date.localeCompare(b.date),
+      );
+    const kindName = (k) => (k === "exam" ? "Mock exam" : "Homework");
+    function scheduleStudy(f) {
+      let i = +f.subject.value,
+        kind = f.task.value,
+        date = f.when.value;
+      (db.planned ??= {})[kind + i] = { i, kind, date };
+      save();
+      render();
+    }
+    function removeStudy(key) {
+      db.undoStudy = db.planned[key];
+      delete db.planned[key];
+      save();
+      render();
+    }
+    function restoreStudy() {
+      let a = db.undoStudy;
+      db.planned[a.kind + a.i] = a;
+      delete db.undoStudy;
+      save();
+      render();
+    }
+    function planner(i) {
+      let rows = planned();
+      return `<h2>My assignments</h2><p>Choose a date for sample homework or a mock exam. Your plan and results stay in this browser.</p>
+<form class="panel prefs" onsubmit="event.preventDefault();scheduleStudy(this)"><label>Course<select name="subject">${courses.map((c, k) => '<option value="' + k + '" ' + (k === i ? "selected" : "") + ">" + c[0] + "</option>").join("")}</select></label><label>Activity<select name="task"><option value="homework">Homework</option><option value="exam">Mock exam</option></select></label><label>Study date<input type="date" name="when" min="${day()}" value="${day()}" required></label><button class="primary">Save to my plan</button><p>Saving the same activity again updates its date.</p></form>
+<h3>Upcoming work</h3>${rows.length ? "" : "<p>Nothing scheduled yet. Add your first activity above.</p>"}
+${rows.map((a) => '<article class="panel"><small>' + esc(a.date) + (a.date < day() ? " · Past due" : a.date === day() ? " · Today" : "") + "</small><h3>" + courses[a.i][0] + "</h3><p>" + kindName(a.kind) + " · " + sets[a.i].length + ' questions</p><div class="row">' + link(a.kind + "/" + a.i, db.sessions[a.kind + a.i] ? "Resume" : "Start") + act("Remove", 'removeStudy("' + a.kind + a.i + '")') + "</div></article>").join("")}
+${db.undoStudy && !db.planned[db.undoStudy.kind + db.undoStudy.i] ? act("Undo removal", "restoreStudy()") : ""}<h3>Completed work</h3>${
+        db.log.length
+          ? db.log
+              .map((r, n) =>
+                pathRow(
+                  "results/" + n,
+                  courses[r.i][0],
+                  kindName(r.kind) +
+                    " · " +
+                    r.score +
+                    "/" +
+                    sets[r.i].length +
+                    " correct · " +
+                    dayOf(r.date),
+                  3,
+                ),
+              )
+              .reverse()
+              .join("")
+          : "<p>After you submit homework or a mock exam, return here for answers and explanations.</p>"
+      }`;
     }
     function sampleCheck(k) {
       document.querySelectorAll(".example button").forEach((b, j) => {
@@ -3069,6 +3142,8 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
         duration: Math.round(elapsed() / 1000),
       });
       delete db.sessions[key];
+      if (db.planned) delete db.planned[key];
+      if (db.undoStudy?.kind + db.undoStudy?.i === key) delete db.undoStudy;
       save();
       clearInterval(timer);
       location.replace("#results/" + (db.log.length - 1));
@@ -3717,7 +3792,7 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
       "Identify the claim and what could also explain it. Look for a comparison that changes just the factor under study.",
     ];
     function consult() {
-      return `<h2>Plan a tutoring conversation</h2><p>Build a short brief to share with SATLAB. Choose a preferred time to discuss. This does not reserve a tutor or send a request.</p><form class="prefs panel" onsubmit="makeBrief(event,this)"><label>Who is this for?<select name="person"><option>Myself</option><option>My child</option><option>Another student</option></select></label><label>Test<select name="test">${tracks.map((t, i) => "<option " + (i === track() ? "selected" : "") + ">" + t + "</option>").join("")}</select></label><label>Focus<select name="focus"><option>Math</option><option>Reading and writing</option><option>Both subjects</option><option>Timing and confidence</option></select></label><label>Preferred format<select name="method"><option>Online</option><option>In person</option><option>Flexible</option></select></label><label>Preferred meeting time (your local time)<input name="time" type="datetime-local" min="${day()}T00:00" required></label><button class="primary">Prepare consultation brief</button></form><div id="brief"></div><p>Office hours · Monday–Friday, 9 am–6 pm · Flushing, NY</p><div class="row"><a class="btn primary" href="tel:+17183133888">Call (718) 313-3888</a><a class="btn" href="https://www.satlab.us/aboutUs">SATLAB contact form ↗</a></div><details><summary>What should I ask about?</summary>Ask about tutor experience, availability, progress reports, pricing, cancellation terms, and any written score guarantee. SATLAB availability and guarantees have not been verified.</details>`;
+      return `<h2>Plan a tutoring conversation</h2><p>Build a short brief to share with SATLAB. Choose a preferred time to discuss. This does not reserve a tutor or send a request.</p><form class="prefs panel" onsubmit="makeBrief(event,this)"><label>Test<select name="test">${tracks.map((t, i) => "<option " + (i === track() ? "selected" : "") + ">" + t + "</option>").join("")}</select></label><label>Focus<select name="focus"><option>Math</option><option>Reading and writing</option><option>Both subjects</option><option>Timing and confidence</option></select></label><label>Preferred format<select name="method"><option>Online</option><option>In person</option><option>Flexible</option></select></label><label>Preferred meeting time (your local time)<input name="time" type="datetime-local" min="${day()}T00:00" required></label><button class="primary">Prepare consultation brief</button></form><div id="brief"></div><p>Office hours · Monday–Friday, 9 am–6 pm · Flushing, NY</p><div class="row"><a class="btn primary" href="tel:+17183133888">Call (718) 313-3888</a><a class="btn" href="https://www.satlab.us/aboutUs">SATLAB contact form ↗</a></div><details><summary>What should I ask about?</summary>Ask about tutor experience, availability, progress reports, pricing, cancellation terms, and any written score guarantee. SATLAB availability and guarantees have not been verified.</details>`;
     }
     function makeBrief(e, f) {
       e.preventDefault();
@@ -3731,8 +3806,7 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
       let s =
         "I would like to discuss " +
         f.test.value +
-        " tutoring for " +
-        f.person.value.toLowerCase() +
+        " tutoring" +
         ". My focus is " +
         f.focus.value.toLowerCase() +
         ". Preferred format: " +
@@ -4027,6 +4101,20 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
           "</div>" +
           body;
 
+      if (page === "assignments") body = planner(c ? i : track());
+      if (page === "live")
+        body = body
+          .replace("Browse courses", "Live Courses")
+          .replace(
+            "Find a live exam course or practice at your own pace.",
+            "Choose a course to try homework, take a mock exam, or add it to your plan.",
+          );
+      if (page === "self")
+        body = body.replace("Browse courses", "Self-paced courses");
+      if (page === "course" && c)
+        body =
+          body.replace("Practice preview", "Practice preview") +
+          link("assignments/" + i, "Plan homework or an exam →", "btn");
       let tool = lab(page);
       if (tool)
         body = (["tutoring", "set"].includes(page) ? "" : labMenu()) + tool;
