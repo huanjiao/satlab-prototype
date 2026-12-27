@@ -1565,7 +1565,472 @@
         transition: transform 0.3s var(--ease);
       }
     }
-  .numbers{background:#24204b;color:white;padding:clamp(24px,4vw,50px);border-radius:24px;margin-top:40px}.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:28px 0}.figures b{display:block;font-size:clamp(30px,4vw,54px);letter-spacing:-.05em;color:#a4e5ff}.figures div:nth-child(2) b{color:#ffe49b}.figures div:nth-child(3) b{color:#87e8c1}.figures div:nth-child(4) b{color:#ffb6a3}.numbers p{margin:0;max-width:none;color:#d6d4eb;font-size:14px}.numbers a{color:white;text-decoration:underline}@media(max-width:650px){.figures{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.figures div,.more .grid{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}}</style>
+    .numbers {
+      background: #24204b;
+      color: white;
+      padding: clamp(24px, 4vw, 50px);
+      border-radius: 24px;
+      margin-top: 40px;
+    }
+    .figures {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin: 28px 0;
+    }
+    .figures b {
+      display: block;
+      font-size: clamp(30px, 4vw, 54px);
+      letter-spacing: -0.05em;
+      color: #a4e5ff;
+    }
+    .figures div:nth-child(2) b {
+      color: #ffe49b;
+    }
+    .figures div:nth-child(3) b {
+      color: #87e8c1;
+    }
+    .figures div:nth-child(4) b {
+      color: #ffb6a3;
+    }
+    .numbers p {
+      margin: 0;
+      max-width: none;
+      color: #d6d4eb;
+      font-size: 14px;
+    }
+    .numbers a {
+      color: white;
+      text-decoration: underline;
+    }
+    @media (max-width: 650px) {
+      .figures {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .figures div,
+        .more .grid {
+          animation: arrive linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 55%;
+        }
+      }
+    }
+    :root {
+      --paper: white;
+      --ink: #241339;
+      --pop: #542086;
+    }
+    header {
+      border: 0;
+    }
+    header .row {
+      min-height: 84px;
+    }
+    header .row .row {
+      min-height: 0;
+    }
+    .logo rect {
+      fill: #592495;
+    }
+    .logo circle {
+      fill: #ff9038;
+    }
+    .link,
+    nav a:hover {
+      color: #5f2390;
+    }
+    .lead {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 7%;
+      align-items: center;
+      padding: 68px 0 83px;
+    }
+    .pitch h1,
+    .demoHead h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #421064;
+      font-weight: 400;
+      letter-spacing: -0.052em;
+      font-size: clamp(54px, 5.3vw, 80px);
+      line-height: 1.01;
+    }
+    .pitch em {
+      background: none;
+      color: #7440a1;
+      display: block;
+      font-style: italic;
+    }
+    .pitch p {
+      font-size: 19px;
+      line-height: 1.55;
+      max-width: 455px;
+      margin: 24px 0 30px;
+      color: #4c4059;
+    }
+    .pitch .btn,
+    .contactLink {
+      border-radius: 99px;
+      padding: 15px 24px;
+      border: 0;
+      background: #f3eff8;
+      color: #3d1557;
+      font-weight: 700;
+    }
+    .pitch .primary,
+    .pitch .primary:hover,
+    .contactLink,
+    .contactLink:hover {
+      background: #ff872c;
+      color: #24112a;
+    }
+    .contactLink {
+      font-size: 14px;
+      padding: 11px 18px;
+    }
+    .caption {
+      font-size: 14px;
+      color: #655873;
+      margin-top: 17px;
+    }
+    #finder {
+      background: #ffdfc5;
+      border-radius: 30px;
+      padding: 34px 38px;
+      position: relative;
+      overflow: hidden;
+      outline: none;
+    }
+    #finder:before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 28px solid #ffc392;
+      border-radius: 100%;
+      right: -94px;
+      top: -92px;
+    }
+    .findInner {
+      position: relative;
+    }
+    .stage,
+    .pick,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stage {
+      font-size: 14px;
+      color: #592853;
+      font-weight: 700;
+      height: 36px;
+    }
+    .stage button {
+      background: transparent;
+      padding: 4px 0;
+      border: 0;
+      color: inherit;
+    }
+    #finder h2 {
+      font-size: clamp(23px, 2vw, 30px);
+      line-height: 1.2;
+      margin: 12px 0 22px;
+      color: #371352;
+    }
+    .pick {
+      width: 100%;
+      background: #fff;
+      border: 0;
+      margin: 10px 0;
+      padding: 12px 18px;
+      min-height: 55px;
+      text-align: left;
+      font-size: 17px;
+    }
+    .pick span {
+      font-size: 22px;
+      color: #651998;
+      transition: transform 0.3s var(--ease);
+    }
+    .pick:hover {
+      box-shadow: 0 6px 14px #702d3016;
+      transform: translateY(-2px);
+    }
+    .pick:hover span {
+      transform: translateX(4px);
+    }
+    .demo {
+      background: #361352;
+      color: white;
+      padding: 58px 0 65px;
+    }
+    .demoHead {
+      display: flex;
+      gap: 16px;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .demoHead h2 {
+      color: white;
+      font-size: clamp(35px, 3.5vw, 55px);
+    }
+    .demoHead p {
+      color: #eddffa;
+      margin: 0;
+    }
+    .paperDemo {
+      background: white;
+      border-radius: 19px;
+      color: var(--ink);
+      overflow: hidden;
+      box-shadow: 0 12px 36px #16012d30;
+    }
+    .bar {
+      padding: 15px 28px;
+      background: #f2edfa;
+      border-bottom: 1px dashed #b2a3bc;
+      font-size: 15px;
+    }
+    .spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 30px;
+    }
+    .plot {
+      width: 90%;
+      margin: auto;
+      max-height: 275px;
+    }
+    .hint {
+      opacity: 0;
+    }
+    .solved .hint {
+      opacity: 1;
+    }
+    .example {
+      border-left: 1px solid #dbd9e0;
+      padding: 10px 6%;
+    }
+    .example h3 {
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .example > div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin: 20px 0;
+    }
+    .example button {
+      text-align: left;
+    }
+    .example b {
+      margin-right: 12px;
+      color: #55217e;
+    }
+    .example p {
+      margin: 0;
+      min-height: 50px;
+    }
+    .more {
+      padding-top: 20px;
+    }
+    .numbers {
+      margin-bottom: 60px;
+      background: #361352;
+    }
+    .welcomePage .wrap {
+      max-width: 1180px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .findInner,
+      .pitch {
+        animation: arrive 0.55s var(--ease);
+      }
+      .hint {
+        transition: opacity 0.35s;
+      }
+      .demo.in .trace {
+        stroke-dasharray: 290;
+        animation: draw 0.85s var(--ease) both;
+      }
+      @keyframes draw {
+        from {
+          stroke-dashoffset: 290;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+    }
+    @media (max-width: 1110px) {
+      header nav {
+        gap: 14px;
+      }
+      header nav a {
+        font-size: 14px;
+      }
+      .lead {
+        gap: 4%;
+      }
+      #finder {
+        padding: 24px;
+      }
+      .contactLink {
+        display: none;
+      }
+    }
+    @media (max-width: 800px) {
+      .lead,
+      .spread {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .lead {
+        padding: 36px 0 44px;
+      }
+      .pitch h1 {
+        font-size: clamp(41px, 9vw, 60px);
+      }
+      .pitch p {
+        font-size: 17px;
+        margin: 17px 0 22px;
+      }
+      .pitch .btn {
+        padding: 13px 16px;
+        font-size: 14px;
+      }
+      .demoHead {
+        display: block;
+      }
+      .demoHead p {
+        margin-top: 14px;
+      }
+      .demo {
+        padding: 38px 0;
+      }
+      .spread {
+        padding: 15px;
+        gap: 12px;
+      }
+      .bar {
+        padding: 14px;
+        font-size: 13px;
+      }
+      .example {
+        padding: 18px 0 0;
+        border-left: 0;
+        border-top: 1px solid #ddd;
+      }
+      .example h3 {
+        font-size: 19px;
+      }
+      .example button {
+        padding: 10px;
+      }
+      .example p {
+        font-size: 15px;
+      }
+      .plot {
+        width: 100%;
+      }
+      #finder {
+        padding: 18px 20px;
+        border-radius: 20px;
+      }
+      #finder h2 {
+        margin: 6px 0 14px;
+      }
+      .pick {
+        font-size: 16px;
+        padding: 9px 14px;
+        min-height: 48px;
+      }
+      header .row {
+        min-height: 68px;
+      }
+      .caption {
+        font-size: 13px;
+      }
+    }
+    .mobileTutor {
+      display: none;
+    }
+    .marked {
+      background: #fff0a8;
+    }
+    .prompt {
+      margin-top: 18px;
+    }
+    .pairs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .pairs button {
+      overflow-wrap: anywhere;
+    }
+    .prefs select {
+      display: block;
+      width: 100%;
+      margin: 8px 0 16px;
+    }
+    .narrow .actions {
+      margin-top: 14px;
+    }
+    .narrow h3 {
+      line-height: 1.3;
+    }
+    .narrow hr {
+      border: 0;
+      border-top: 1px solid #ddd;
+      margin: 35px 0;
+    }
+    .pitch h1 {
+      font-size: clamp(44px, 5vw, 72px);
+    }
+    .narrow .btn {
+      margin: 4px 0;
+    }
+    .narrow button.option {
+      white-space: normal;
+    }
+    .narrow select {
+      max-width: 100%;
+    }
+    @media (max-width: 1110px) {
+      .mobileTutor {
+        display: block;
+      }
+    }
+    @media (max-width: 760px) {
+      .pitch h1 {
+        font-size: clamp(38px, 10vw, 53px);
+      }
+      .pitch .btn {
+        padding: 12px;
+      }
+      .pairs button {
+        padding: 10px;
+      }
+      .narrow .actions {
+        gap: 6px;
+      }
+      .narrow .actions a {
+        padding: 10px;
+      }
+      .narrow .panel {
+        padding: 16px;
+      }
+    }
+  </style>
   <header>
     <div class="wrap row">
       <a class="logo" href="#home"
@@ -1581,12 +2046,14 @@
         >SAT<span>LAB</span></a
       >
       <nav id="nav">
-        <a href="#home">Home</a><a href="#courses">Learn</a
+        <a href="#today">My day</a><a href="#courses">Courses</a
         ><a href="#practice">Practice</a><a href="#exams">Mock exams</a
-        ><a href="#progress">My progress</a>
+        ><a href="#progress">My progress</a
+        ><a href="#tutoring" class="mobileTutor">Tutoring</a>
       </nav>
       <div class="row">
-        <a class="profile" href="#profile" aria-label="My profile"
+        <a href="#tutoring" class="contactLink">Talk to a tutor</a
+        ><a class="profile" href="#profile" aria-label="My profile"
           ><span id="xp" class="xp"></span
           ><span class="avatar"
             ><svg
@@ -2040,7 +2507,7 @@
     }
     function profile() {
       return (
-        '<h2>My profile</h2><p>Saved in this browser only. Use a nickname and keep personal details private.</p><form class="panel prefs" onsubmit="event.preventDefault();db.nickname=this.nick.value.trim();db.date=this.examday.value;save();location.hash=\'home\'"><label>Nickname<input name="nick" autocomplete="off" maxlength="22" value="' +
+        '<h2>My profile</h2><p>Saved in this browser only. Use a nickname and keep personal details private.</p><form class="panel prefs" onsubmit="event.preventDefault();db.nickname=this.nick.value.trim();db.date=this.examday.value;save();location.hash=\'today\'"><label>Nickname<input name="nick" autocomplete="off" maxlength="22" value="' +
         esc(db.nickname) +
         '"></label><label>Test date (optional)<input type="date" name="examday" value="' +
         esc(db.date) +
@@ -2049,12 +2516,95 @@
         link("help", "Help Center", "link")
       );
     }
+    let guideStep = 0,
+      who = 0,
+      goal = 0;
+    const questions = [
+      "Who’s looking for test prep?",
+      "Which test are you preparing for?",
+      "Choose a grade",
+      "What would help most?",
+    ];
+    const trackName = () =>
+      goal === 0 ? "Digital SAT" : goal === 1 ? "SSAT Upper" : "Grade " + goal;
+    function finder() {
+      let options = [
+        [
+          "I’m a student",
+          "I’m a parent or guardian",
+          "I’m helping someone else",
+        ],
+        ["Digital SAT", "SSAT Upper", "State tests"],
+        ["Grade 3", "Grade 4", "Grade 5", "Grade 6"],
+        ["Try practice questions", "Take a timed mock exam", "Compare courses"],
+      ][guideStep];
+      if (guideStep === 3 && who)
+        options = [
+          "Explore the course",
+          "Preview the practice",
+          "Plan a consultation",
+        ];
+      return `<div class="findInner"><div class="stage"><span>${guideStep === 0 ? "Course finder" : guideStep === 1 ? "Choose a test" : guideStep === 2 ? "State tests" : trackName()}</span>${guideStep ? act("← Back", "previousChoice()") : "<span>1 / 3</span>"}</div><h2>${guideStep === 1 && who ? "Which test does the student need?" : questions[guideStep]}</h2>${options.map((o, k) => act(o + '<span aria-hidden="true">→</span>', "selectChoice(" + k + ")", "pick")).join("")}</div>`;
+    }
+    function refreshFinder() {
+      document.querySelector("#finder").innerHTML = finder();
+      document.querySelector("#finder").focus({ preventScroll: true });
+    }
+    function previousChoice() {
+      guideStep = guideStep === 3 && goal < 3 ? 1 : guideStep - 1;
+      refreshFinder();
+    }
+    function selectChoice(k) {
+      if (guideStep === 0) {
+        who = k;
+        guideStep = 1;
+      } else if (guideStep === 1) {
+        goal = k;
+        guideStep = k === 2 ? 2 : 3;
+      } else if (guideStep === 2) {
+        goal = k + 3;
+        guideStep = 3;
+      } else {
+        db.track = goal;
+        save();
+        guideStep = 0;
+        location.hash = (
+          who
+            ? ["course/" + goal, "today", "tutoring"]
+            : ["today", "exam/" + goal, "match"]
+        )[k];
+        return;
+      }
+      refreshFinder();
+    }
+    function sampleCheck(k) {
+      document.querySelectorAll(".example button").forEach((b, j) => {
+        b.className = j === 1 ? "good" : k === j ? "bad" : "";
+        b.setAttribute("aria-pressed", j === k);
+      });
+      document.querySelector("#explanation").innerHTML =
+        "<strong>" +
+        (k === 1 ? "Correct!" : "The answer is B.") +
+        "</strong> The line rises 4 units as x increases by 2. Its slope is 4 ÷ 2 = 2.";
+      document.querySelector(".plot").classList.add("solved");
+    }
+    function landing() {
+      const below = studentHome().split('<section class="more">')[1];
+      return `<div class="welcomePage"><div class="wrap lead">
+<div class="pitch"><h1>Test prep that <em>fits your goals.</em></h1><p>Get ready for the Digital SAT, SSAT, or state tests. Start with three questions and see what to practice next.</p><div class="row">${link("today", total() ? "Continue practicing →" : "Start practicing →")}${link("diagnostic", "Take a diagnostic", "btn")}</div><div class="caption">3-minute challenge &nbsp; · &nbsp; No sign-in needed</div></div>
+<section id="finder" tabindex="-1" aria-live="polite">${finder()}</section></div>
+<section class="demo"><div class="wrap"><div class="demoHead"><h2>Try a Digital SAT question.</h2><p>Choose an answer to see the steps.</p></div>
+<div class="paperDemo"><div class="bar"><strong>Math</strong><span>Linear functions &nbsp; / &nbsp; Sample question</span></div><div class="spread"><svg class="plot" viewBox="0 0 365 244" role="img" aria-label="Line through the points (1, 3) and (3, 7)"><defs><pattern id="gridlines" width="40" height="20" patternUnits="userSpaceOnUse" x="60" y="200"><path d="M40 0H0V20" fill="none" stroke="#d6d5e3"/></pattern></defs><rect x="20" y="20" width="320" height="200" fill="url(#gridlines)"/><path d="M20 200H340M60 220V12" stroke="#332a4a" stroke-width="1.6"/><g font-size="13" fill="#352554">${[1, 2, 3, 4, 5, 6].map((j) => '<text x="' + (56 + j * 40) + '" y="218">' + j + '</text><text x="42" y="' + (204 - j * 20) + '">' + j + "</text>").join("")}<text x="345" y="204">x</text><text x="55" y="10">y</text></g><path class="trace" d="M20 220L220 20" stroke="#6b43ce" stroke-width="4"/><path class="hint" d="M100 140H180V60" stroke="#df650b" stroke-width="3" stroke-dasharray="6 4" fill="none"/><g fill="#442071"><circle cx="100" cy="140" r="5"/><circle cx="180" cy="60" r="5"/><text x="111" y="158">(1, 3)</text><text x="193" y="65">(3, 7)</text></g></svg>
+<div class="example"><h3>What is the slope of the line shown?</h3><div>${["1/2", "2", "3", "4"].map((v, k) => act("<b>" + "ABCD"[k] + "</b> " + v, "sampleCheck(" + k + ")")).join("")}</div><p id="explanation" role="status">Use the two labeled points to compare the change in y with the change in x.</p></div></div></div></div></section>
+<div class="wrap"><section class="more"><h2>Build your study plan</h2><p>Check your starting point, focus on one skill, or talk through options with SATLAB.</p><div class="grid">${pathRow("diagnostic", "Find your focus", "4-question diagnostic", 0)}${pathRow("bank", "Practice a skill", "Filter by topic and difficulty", 1)}${pathRow("tutoring", "Plan a consultation", "Prepare a request and call", 2)}</div></section><section class="more">${below}</div>`;
+    }
+
     function studentHome() {
       let d = dailyState(),
         left = db.date
           ? (Date.parse(db.date) - Date.parse(day())) / 86400000
           : -1;
-      return `<div class="wrap student"><div class="greet"><h2>${db.nickname ? "Hi, " + esc(db.nickname) + "!" : total() ? "Welcome back!" : "Let’s practice!"}</h2>${picker()}</div><div class="mission"><div class="intro"><div class="kicker"><span>✦</span> Daily challenge · Sample</div><h1>${d.j === 3 ? "Challenge complete!" : d.a.length ? "Keep going." : "Ready for a<br>quick challenge?"}</h1><p>3 questions &nbsp; · &nbsp; 3 min &nbsp; · &nbsp; 30 XP</p></div>${landscape}<section class="sheet" tabindex="-1" aria-live="polite" aria-label="Daily practice">${challenge()}</section></div><div class="below">${pathList()}<div>${week()}<div class="deadline">${left >= 0 ? (left ? left + " days until your test" : "Test day is here!") : "Planning for test day?"} ${link("profile", left >= 0 ? "Edit date" : "Set a date", "link")}</div></div></div><section class="more"><div class="head"><h3>Featured courses</h3>${link("courses", "All 7 courses →", "link")}</div>${grid([0,2,3])}<p>Course details from <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a> · December 27, 2026. Practice here uses sample questions. Progress stays in this browser.</p></section><section class="numbers"><h3>Practice smart, learn fast.</h3><div class="figures"><div><b>500K+</b>Active users</div><div><b>1,000+</b>Courses</div><div><b>100K+</b>Questions</div><div><b>98%</b>Satisfaction</div></div><p>Figures reported by <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a>. The public catalog currently lists 1 self-paced course and 6 live courses.</p></section></div>`;
+      return `<div class="wrap student"><div class="greet"><h2>${db.nickname ? "Hi, " + esc(db.nickname) + "!" : total() ? "Welcome back!" : "Let’s practice!"}</h2>${picker()}</div><div class="mission"><div class="intro"><div class="kicker"><span>✦</span> Daily challenge · Sample</div><h1>${d.j === 3 ? "Challenge complete!" : d.a.length ? "Keep going." : "Ready for a<br>quick challenge?"}</h1><p>3 questions &nbsp; · &nbsp; 3 min &nbsp; · &nbsp; 30 XP</p></div>${landscape}<section class="sheet" tabindex="-1" aria-live="polite" aria-label="Daily practice">${challenge()}</section></div><div class="below">${pathList()}<div>${week()}<div class="deadline">${left >= 0 ? (left ? left + " days until your test" : "Test day is here!") : "Planning for test day?"} ${link("profile", left >= 0 ? "Edit date" : "Set a date", "link")}</div></div></div><section class="more"><div class="head"><h3>Featured courses</h3>${link("courses", "All 7 courses →", "link")}</div>${grid([0, 2, 3])}<p>Course details from <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a> · December 27, 2026. Practice here uses sample questions. Progress stays in this browser.</p></section><section class="numbers"><h3>Practice smart, learn fast.</h3><div class="figures"><div><b>500K+</b>Active users</div><div><b>1,000+</b>Courses</div><div><b>100K+</b>Questions</div><div><b>98%</b>Satisfaction</div></div><p>Figures reported by <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a>. The public catalog currently lists 1 self-paced course and 6 live courses.</p></section></div>`;
     }
     function stats() {
       return (
@@ -2566,7 +3116,18 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
             ),
           )
           .join("") +
-        "</div><p>✓ Answered &nbsp; ⚑ Marked for review</p><h3>" +
+        '</div><p>✓ Answered &nbsp; ⚑ Marked for review</p><details><summary>Directions</summary>Choose one answer per question. Use the numbers to move between questions. Flag questions to review before submitting.</details><div class="row">' +
+        act(
+          "Highlight prompt",
+          "document.querySelector('.prompt').classList.toggle('marked')",
+        ) +
+        (timed
+          ? act(
+              "Hide / show time",
+              "document.getElementById('clock').hidden=!document.getElementById('clock').hidden",
+            )
+          : "") +
+        '</div><h3 class="prompt">' +
         q[1] +
         "</h3>" +
         q[2]
@@ -2682,6 +3243,587 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
     ];
     const guide =
       '<h2>QuizBank study guide</h2><p>These instructions describe the original SATLAB service. The preview saves your work on this device only.</p><details><summary>Quick Start</summary><p>Welcome to QuizBank! Follow these steps to start your learning journey.<br><br>1<br>Create Account<br><br>Click the &quot;Sign Up&quot; button in the top right corner of the navigation bar and fill in the required information.<br><br>Enter email and password<br>Verify email address<br>Complete personal information<br>2<br>Choose Courses<br><br>Browse the course list and select courses that suit you based on category and difficulty.<br><br>View course details and chapters<br>Check the number of questions included<br>Click &quot;Start Learning&quot; to join the course<br>3<br>Study Chapters<br><br>Learn in chapter order and complete practice questions for each chapter.<br><br>Review course content<br>Complete chapter exercises<br>Take study notes<br>4<br>Take Exams<br><br>After completing course study, take the corresponding exam to test your mastery.<br><br>Select exam mode<br>Answer questions and submit<br>View scores and explanations</p></details><details><summary>Browse Courses</summary><p>Learn how to find and select the right courses for you.<br><br>Search Courses<br><br>Use the search box to quickly find courses you are interested in, supporting course name and tag searches.<br><br>Tips:<br><br>Use keywords to search<br>Try different search terms<br>Filter by Category<br><br>Filter courses by category, difficulty level, number of questions, and other criteria.<br><br>Tips:<br><br>Combine multiple filter conditions<br>Click reset to clear all filters<br>Sort Function<br><br>Sort courses by popularity, newest, or number of questions to find the most suitable course.<br><br>Tips:<br><br>Sort by popularity to find popular courses<br>Sort by question count for systematic learning<br>Course Details<br><br>View detailed course information including course introduction, chapter list, and instructor information.<br><br>Tips:<br><br>Preview chapters to understand content<br>Read other students&#x27; reviews</p></details><details><summary>Exam System</summary><p>Master all exam system features for efficient test completion.<br><br>\u23f0<br>Exam Timer<br><br>The countdown is displayed at the top to help you allocate time reasonably.<br><br>\ud83d\udd14<br>Time Alert: Prominent reminder when 5 minutes remain<br>\u23f8\ufe0f<br>Pause Function: Some exams support pausing<br>\ud83d\udccb<br>Answer Sheet<br><br>Clearly displays the status of all questions for easy navigation.<br><br>\u2705<br>Answered: Green mark for completed questions<br>\u2b50<br>Marked: Yellow mark for questions needing review<br>\u26aa<br>Unanswered: Gray indicates not yet answered<br>\ud83d\udca1<br>Auxiliary Functions<br><br>Provides bookmark, notes, feedback and other features to help you learn.<br><br>\u2764\ufe0f<br>Bookmark: Add important questions to favorites<br>\ud83d\udcdd<br>Add Notes: Record problem-solving approaches and key points<br>\ud83d\udea9<br>Report Issue: Provide feedback if you find errors<br>\ud83d\udd0d<br>View Answer<br><br>In practice mode, you can view correct answers and detailed explanations.<br><br>\ud83d\udc41\ufe0f<br>Show Answer: Click button to view correct option<br>\ud83d\udcd6<br>Detailed Explanation: Read problem-solving approaches<br>\ud83c\udfaf Exam Tips<br>Quickly review all questions first to assess overall difficulty<br>Complete easier questions first to secure basic points<br>Use the notes feature to record problem-solving approaches<br>Mark uncertain questions for later review<br>Check answer sheet before submitting to ensure no omissions</p></details><details><summary>Personal Center</summary><p>Manage your learning data and personal information.<br><br>\ud83d\udcda<br>My Courses<br><br>View all courses you are studying and track learning progress.<br><br>View progress<br>Continue learning<br>Check completion status<br>\u2764\ufe0f<br>My Favorites<br><br>Manage bookmarked courses and questions for quick access.<br><br>Bookmark courses<br>Bookmark questions<br>Remove bookmarks<br>\ud83d\udcdd<br>My Notes<br><br>Manage all study notes with support for editing and searching.<br><br>Edit notes<br>Delete notes<br>Sort by course<br>\u274c<br>Wrong Questions<br><br>Automatically collect incorrect questions for targeted review to improve scores.<br><br>View wrong questions<br>Practice again<br>Mark as mastered<br>\ud83d\udcca<br>Test History<br><br>View all exam records and scores, analyze learning situation.<br><br>View scores<br>Review mistakes<br>Retake exam<br>\u2699\ufe0f<br>Account Settings<br><br>Modify personal information, password, notification settings, etc.<br><br>Update info<br>Change password<br>Notification settings</p></details><details><summary>Study Tools</summary><p>Leverage these study tools to boost your learning efficiency.<br><br>\ud83d\udcdd<br>Note Tool<br><br>Record important knowledge points and insights during learning.<br><br>How to Use:<br>Click &quot;Add Note&quot; button on question page<br>Enter note content, supports rich text format<br>After saving, view all notes in personal center<br>Supports filtering notes by course and chapter<br>\u2b50<br>Bookmark Function<br><br>Bookmark important courses and questions to build your personal knowledge base.<br><br>How to Use:<br>Click the bookmark icon on course or question<br>Bookmarked content appears in personal center<br>Add tags to categorize bookmarks<br>Supports batch bookmark management<br>\u274c<br>Wrong Question Book<br><br>System automatically organizes wrong questions for targeted review.<br><br>How to Use:<br>Incorrect questions automatically added to collection<br>View wrong questions by course or topic<br>Practice wrong questions again<br>Mark mastered questions<br>\ud83d\udcca<br>Learning Analytics<br><br>View detailed learning data and progress statistics.<br><br>How to Use:<br>View learning statistics in personal center<br>Analyze mastery of each subject<br>Check study duration and completion rate<br>Adjust study plan based on data</p></details><h3>Frequently asked questions</h3><details><summary>How do I start learning a course?</summary><p>Find the course you are interested in on the course list page, click to enter the course details page, then click the &quot;Start Learning&quot; button. The system will automatically save your learning progress.</p></details><details><summary>Will the exam auto-submit when time runs out?</summary><p>Yes, when the exam countdown ends, the system will automatically submit your answers. It is recommended to check and manually submit in advance when you have sufficient time.</p></details><details><summary>Can I modify submitted answers?</summary><p>Once an exam is submitted, answers cannot be modified. In practice mode, you can modify answers and resubmit at any time.</p></details><details><summary>How do I view exam scores and explanations?</summary><p>After submitting the exam, the system will immediately display your score. You can view detailed score reports and explanations for each question in the &quot;Test History&quot; section of your personal center.</p></details><details><summary>How long are notes saved?</summary><p>Your notes are permanently saved in your account unless you manually delete them. It is recommended to regularly organize and back up important notes.</p></details><details><summary>How do I report question errors?</summary><p>Click the &quot;Report Issue&quot; button on the question page, select the issue type and describe the specific situation. We will review and handle your feedback as soon as possible.</p></details><details><summary>Can I study on multiple devices?</summary><p>Yes! Your learning progress will automatically sync to the cloud, and you can continue learning on any device by logging into your account.</p></details><details><summary>How do I modify personal information and password?</summary><p>Go to the personal center, click the &quot;Settings&quot; tab, and make modifications in the &quot;Personal Information&quot; or &quot;Change Password&quot; sections. You will need to log in again after changing your password.</p></details><h3>Contact and access</h3><p>How do I reset my password?<br><br>Visit the login page and click &quot;Forgot Password&quot; to receive a reset link.<br><br>How to get courses?<br><br>You can contact the customer service information above to obtain courses.<br><br>Do you offer corporate training?<br><br>Contact us for custom enterprise solutions.</p><a class="btn" href="#contact">Contact support</a><h3>Source pages</h3><p>Public listings and statistics as displayed on SATLAB at capture time. Counts may differ between the homepage and course catalog. These figures have not been independently verified.</p><details><summary>QuizBank homepage</summary><p>Practice Smart, Learn Fast<br><br>Access thousands of questions with intelligent learning paths to master every concept efficiently<br><br>500K+<br>Active Users<br>1,000+<br>Courses<br>100K+<br>Questions<br>98%<br>Satisfaction<br>Popular Categories<br><br>Choose your area of interest and start learning<br><br>View All<br>4 Courses<br>Per Question<br><br>Per Question<br><br>View Live Courses<br>2 Courses<br>SSAT<br><br>DSAT<br><br>View Live Courses<br>0 Courses<br>Single Row Score<br><br>Row Score conversion exam courses<br><br>View Live Courses<br>0 Courses<br>DSAT Past Exams<br><br>DSAT Past Exams<br><br>View Live Courses<br>0 Courses<br>State Test Prep - Grade 3<br><br>State Test Prep - Grade 3<br><br>View Live Courses<br>0 Courses<br>State Test Prep - Grade 4<br><br>State Test Prep - Grade 4<br><br>View Live Courses<br>Featured Courses<br><br>Intelligently recommended based on your learning progress<br><br>Live<br>SSAT<br>\u00b7<br>0 / 3 exams<br>DSAT Past Exams<br><br>This course is designed to help students prepare for the Digital SAT through full-length practice examinations. Students will become familiar with the Digital SAT format, timing, question types, and testing environment while tracking their progress throughout the course.<br><br>0% Exams<br>Enter \u2192<br>Live<br>SSAT<br>\u00b7<br>0 / 5 exams<br>SSAT Upper Level<br><br>SSAT Upper exam course: Fixed/Flex mocks, homework, and scoring<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 3<br><br>State Test - Grade 3<br><br>0% Exams<br>Enter \u2192<br>Ready to Start Learning?<br><br>Join us and begin your journey to efficient learning<br><br>Get Started</p></details><details><summary>Self-paced catalog</summary><p>Browse Courses<br><br>Explore our comprehensive course library and start your learning journey<br><br>Filters<br>Category<br>SSAT<br>1<br>Single Row Score<br>0<br>Per Question<br>0<br>DSAT Past Exams<br>0<br>State Test Prep - Grade 3<br>0<br>State Test Prep - Grade 4<br>0<br>State Test Prep - Grade 6<br>0<br>Level<br>Beginner<br>0<br>Intermediate<br>1<br>Advanced<br>0<br>Clear All Filters<br>1 courses found<br>Sort by:<br>Most Popular<br>Newest<br>Most Questions<br>Intermediate<br>SSAT<br>\u00b7<br>78 Questions<br>SSAT Upper Practice<br><br>SSAT Upper practice: verbal and quantitative videos and section drills<br><br>7+ Learning<br>Enter \u2192<br>Total 1<br>1<br>10/page<br>Go to</p></details><details><summary>Live catalog</summary><p>Live Courses<br><br>Browse exam courses: mock exams, homework, practice, and score dashboard<br><br>Filters<br>Category<br>Per Question<br>4<br>SSAT<br>2<br>Single Row Score<br>0<br>DSAT Past Exams<br>0<br>State Test Prep - Grade 3<br>0<br>State Test Prep - Grade 4<br>0<br>State Test Prep - Grade 6<br>0<br>Clear All Filters<br>6 courses found<br>Sort by:<br>Most Popular<br>Newest<br>Highest Progress<br>Live<br>SSAT<br>\u00b7<br>0 / 3 exams<br>DSAT Past Exams<br><br>This course is designed to help students prepare for the Digital SAT through full-length practice examinations. Students will become familiar with the Digital SAT format, timing, question types, and testing environment while tracking their progress throughout the course.<br><br>0% Exams<br>Enter \u2192<br>Live<br>SSAT<br>\u00b7<br>0 / 5 exams<br>SSAT Upper Level<br><br>SSAT Upper exam course: Fixed/Flex mocks, homework, and scoring<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 3<br><br>State Test - Grade 3<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 4<br><br>State Test - Grade 4<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 6<br><br>State Test - Grade 6<br><br>0% Exams<br>Enter \u2192<br>Live<br>Per Question<br>\u00b7<br>0 / 4 exams<br>State Test - Grade 5<br><br>State Test - Grade 5<br><br>0% Exams<br>Enter \u2192</p></details><details><summary>Contact information</summary><p>Get In Touch<br><br>We&#x27;d love to hear from you. Send us a message and we&#x27;ll respond as soon as possible.<br><br>Send us a message<br>First Name<br>Last Name<br>Email<br>Subject<br>Message<br>Send Message<br>Contact Information<br><br>Fill out the form and our team will get back to you within 24 hours.<br><br>Email<br><br>Phone<br><br>+1 (718) 313-3888<br><br>Office<br><br>144-25 Sanford Ave,<br>Flushing, NY 11355<br><br>Business Hours<br><br>Monday - Friday: 9am - 6pm Saturday - Sunday: Closed<br><br>Quick Questions<br>How do I reset my password?<br><br>Visit the login page and click &quot;Forgot Password&quot; to receive a reset link.<br><br>How to get courses?<br><br>You can contact the customer service information above to obtain courses.<br><br>Do you offer corporate training?<br><br>Contact us for custom enterprise solutions.</p></details><details><summary>Site directory</summary><p>Course Center<br>Question Bank<br>Learning Plans<br>Resources<br>Help Center<br>Study Guide<br>FAQ<br>Company<br>About Us<br>Careers<br>Contact<br>Follow Us<br>Twitter<br>Facebook<br>LinkedIn<br>\u00a9 2026 QuizBank. All rights reserved.</p></details>';
+    const bank = [
+      [
+        "Math",
+        "Algebra",
+        "Easy",
+        "If 5x + 9 = 34, what is x?",
+        [3, 5, 7, 9],
+        1,
+        "Subtract 9 first.",
+        "5x = 25, so x = 5.",
+      ],
+      [
+        "Reading and Writing",
+        "Transitions",
+        "Easy",
+        "The museum is closed on Mondays. ___, we will visit on Tuesday.",
+        ["However", "Instead of", "Therefore", "Likewise"],
+        2,
+        "Does the first sentence cause the second decision?",
+        "Therefore introduces a result of the Monday closure.",
+      ],
+      [
+        "Math",
+        "Data analysis",
+        "Medium",
+        "A jacket costs $72 after a 20% discount. What was the original price?",
+        ["$86.40", "$90", "$92", "$96"],
+        1,
+        "The reduced price represents 80% of the original.",
+        "0.8p = 72, so p = 72 ÷ 0.8 = 90.",
+      ],
+      [
+        "Reading and Writing",
+        "Grammar",
+        "Medium",
+        "The collection of paintings ___ on loan from a neighboring gallery.",
+        ["are", "were", "have been", "is"],
+        3,
+        "Find the head noun before the phrase that starts with “of.”",
+        "Collection is singular. The present singular verb is “is.”",
+      ],
+      [
+        "Math",
+        "Advanced math",
+        "Hard",
+        "For which positive k does x² − kx + 16 = 0 have exactly one real solution?",
+        [4, 8, 16, 32],
+        1,
+        "A repeated root means the discriminant equals zero.",
+        "k² − 64 = 0, so k = ±8. Only 8 is positive.",
+      ],
+      [
+        "Reading and Writing",
+        "Evidence",
+        "Hard",
+        "After the city added bike lanes, weekday cycling increased. A local employer also began paying cycling commuters. Which evidence would best isolate the effect of the lanes?",
+        [
+          "The cost of the lanes",
+          "Reasons commuters enjoy cycling",
+          "Cycling trends on similar routes with the same incentive but no new lanes",
+          "The number of city employees",
+        ],
+        2,
+        "Look for a comparison that keeps the incentive constant.",
+        "The comparison routes share the incentive, so different growth rates could help distinguish the lane effect.",
+      ],
+      [
+        "Math",
+        "Algebra",
+        "Medium",
+        "The lines y = 4x − 7 and y = 2x + 5 intersect at (a, b). Find b.",
+        [6, 12, 17, 19],
+        2,
+        "At the intersection both expressions for y are equal.",
+        "4x − 7 = 2x + 5 gives x = 6. Substitute to get y = 17.",
+      ],
+      [
+        "Reading and Writing",
+        "Transitions",
+        "Medium",
+        "The first trials showed promise. ___, later attempts failed to reproduce the result.",
+        ["In addition", "For example", "Accordingly", "However"],
+        3,
+        "Compare the outcome of the two sets of trials.",
+        "The later result contrasts with the earlier one. However marks that contrast.",
+      ],
+      [
+        "Math",
+        "Data analysis",
+        "Hard",
+        "A population grows 25% and then shrinks 20%. What is its net percentage change?",
+        ["0%", "5% gain", "5% loss", "10% gain"],
+        0,
+        "Apply each percentage to the current amount.",
+        "Start with 100. It grows to 125 and drops by 25 to 100.",
+      ],
+      [
+        "Reading and Writing",
+        "Grammar",
+        "Hard",
+        "Which sentence uses a modifier correctly?",
+        [
+          "Walking home, the rain soaked Lina.",
+          "Walking home, Lina noticed the first drops of rain.",
+          "Walking home, a sudden storm began.",
+          "Walking home, the clouds darkened.",
+        ],
+        1,
+        "Who is walking?",
+        "The noun immediately after the introductory phrase must be the walker, Lina.",
+      ],
+      [
+        "Math",
+        "Advanced math",
+        "Hard",
+        "If f(x) = x² + 6x + c has a minimum value of −4, what is c?",
+        [3, 4, 5, 9],
+        2,
+        "Complete the square.",
+        "f(x) = (x + 3)² + c − 9. Set c − 9 = −4 to obtain 5.",
+      ],
+      [
+        "Reading and Writing",
+        "Evidence",
+        "Medium",
+        "A researcher claims a wetland reduces flooding. Which measurement most directly tests the claim?",
+        [
+          "Number of bird species",
+          "Annual visitor counts",
+          "Cost of field equipment",
+          "Peak water levels after comparable storms with and without the wetland",
+        ],
+        3,
+        "Which choice measures a flood outcome?",
+        "Peak levels after comparable storms measure flood severity while accounting for rainfall.",
+      ],
+    ];
+    const words = [
+      ["mitigate", "make less severe"],
+      ["ambiguous", "open to multiple meanings"],
+      ["bolster", "strengthen or support"],
+      ["transient", "lasting a short time"],
+      ["scrutinize", "examine closely"],
+      ["plausible", "seemingly reasonable"],
+    ];
+    const labMenu = () =>
+      '<div class="actions">' +
+      [
+        ["diagnostic", "Diagnostic"],
+        ["bank", "Question bank"],
+        ["rush", "Speed drill"],
+        ["hard", "Challenge"],
+        ["words", "Vocabulary"],
+        ["lessons", "Lessons"],
+        ["report", "Analytics"],
+        ["tutoring", "Tutoring"],
+      ]
+        .map(([k, v]) => link(k, v, "btn"))
+        .join("") +
+      "</div>";
+    const tries = () => db.attempts || [];
+    const mistakes = () =>
+      bank
+        .map((_, i) => i)
+        .filter(
+          (i) =>
+            tries()
+              .filter((r) => r.i === i)
+              .at(-1)?.right === false,
+        );
+    let drill = null,
+      runStart,
+      choiceWord,
+      wordIndex = 0,
+      matched = [],
+      learn = false;
+    function startSet(kind, ids) {
+      if (!ids.length) return;
+      drill = { kind, ids, j: 0, rows: [], since: Date.now() };
+      saveSet();
+      if (location.hash === "#set") render();
+      else location.hash = "set";
+    }
+    function saveSet() {
+      db.drill = drill;
+      save();
+    }
+    function markAnswer(k) {
+      if (!drill || drill.rows.length !== drill.j) return;
+      clearInterval(timer);
+      let i = drill.ids[drill.j],
+        q = bank[i],
+        row = {
+          i,
+          right: k === q[5],
+          k,
+          time: Math.max(1, Math.round((Date.now() - drill.since) / 1000)),
+          at: Date.now(),
+        };
+      drill.rows.push(row);
+      (db.attempts ??= []).push(row);
+      (db.times ??= []).push(row.at);
+      if (drill.kind === "Diagnostic" && drill.j === 1)
+        drill.ids.push(...(drill.rows.every((r) => r.right) ? [4, 5] : [2, 3]));
+      saveSet();
+      render();
+    }
+    function advance() {
+      drill.j++;
+      drill.since = Date.now();
+      saveSet();
+      render();
+    }
+    function reviewRows(rows) {
+      return rows
+        .map(
+          (r) =>
+            "<details><summary>" +
+            (r.right ? "Correct" : "Review") +
+            " · " +
+            bank[r.i][1] +
+            " · " +
+            r.time +
+            "s</summary><p>" +
+            bank[r.i][3] +
+            "</p>Your answer: " +
+            (bank[r.i][4][r.k] ?? "Time expired") +
+            "<p>Answer: " +
+            bank[r.i][4][bank[r.i][5]] +
+            ". " +
+            bank[r.i][7] +
+            "</p>" +
+            act("Practice again", 'startSet("Review",[' + r.i + "])") +
+            "</details>",
+        )
+        .join("");
+    }
+    function setPage() {
+      drill = db.drill;
+      if (!drill) return labMenu();
+      let { kind, ids, j, rows } = drill,
+        i = ids[j],
+        q = bank[i],
+        r = rows[j];
+      if (!q) {
+        if (kind === "Diagnostic") {
+          db.diagnosis = rows;
+          save();
+        }
+        return (
+          "<h2>" +
+          rows.filter((x) => x.right).length +
+          " / " +
+          rows.length +
+          " correct</h2><p>" +
+          kind +
+          " · Sample results only. This is not a predicted SAT score.</p>" +
+          recommend(rows) +
+          reviewRows(rows) +
+          link("report", "View analytics →", "link")
+        );
+      }
+      let rush = kind === "Speed drill";
+      if (rush && !r) {
+        let tick = () => {
+          let n = 30 - Math.floor((Date.now() - drill.since) / 1000);
+          if (n <= 0) return markAnswer(-1);
+          let e = document.querySelector("#remaining");
+          if (e) e.textContent = n + " seconds";
+        };
+        timer = setInterval(tick, 250);
+      }
+      return `<div class="head"><strong>${kind} · ${j + 1} / ${kind === "Diagnostic" ? 4 : ids.length}</strong>${link("practice", "Exit", "link")}</div><small>${q[0]} · ${q[1]} · ${q[2]}</small><p id="remaining">${rush && !r ? "30 seconds" : ""}</p><h3>${q[3]}</h3><p></p>${q[4].map((o, k) => '<button class="option ' + (r ? (k === q[5] ? "good" : r.k === k ? "bad" : "") : "") + '" ' + (r ? "disabled" : 'onclick="markAnswer(' + k + ')"') + ">" + "ABCD"[k] + " · " + o + "</button>").join("")}${r ? '<p role="status"><b>' + (r.right ? "Correct." : r.k === -1 ? "Time expired." : "Review this one.") + "</b> " + q[7] + "</p>" + act(j + 1 === ids.length ? "View results" : "Next question", "advance()", "primary") : kind === "Diagnostic" ? "" : "<details><summary>Get a hint</summary>" + q[6] + "</details>"}`;
+    }
+    function recommend(rows) {
+      let weak = [
+        ...new Set(rows.filter((x) => !x.right).map((x) => bank[x.i][1])),
+      ];
+      let next = weak.length
+        ? bank
+            .map((q, i) => (weak.includes(q[1]) ? i : -1))
+            .filter((i) => i >= 0)
+        : [4, 5, 8, 9];
+      return (
+        '<section class="panel"><h3>Your next steps</h3><p>' +
+        (weak.length
+          ? "Focus on " +
+            weak.join(", ") +
+            ". Review a lesson, then practice the missed skills."
+          : "Try a harder set to build on this result.") +
+        '</p><div class="row">' +
+        act(
+          "Start recommended set",
+          'startSet("Targeted practice",[' + next + "])",
+          "primary",
+        ) +
+        link("lessons", "Review lessons", "btn") +
+        "</div></section>"
+      );
+    }
+    function analytics() {
+      let rows = tries(),
+        miss = mistakes();
+      return (
+        "<h2>Practice analytics</h2><p>Includes diagnostics, question bank, challenges and speed drills on this browser. Time includes breaks while a question is open.</p>" +
+        week() +
+        (!rows.length
+          ? link("diagnostic", "Take a diagnostic")
+          : "<h3>Accuracy by topic</h3>" +
+            [...new Set(rows.map((r) => bank[r.i][1]))]
+              .map((t) => {
+                let a = rows.filter((r) => bank[r.i][1] === t),
+                  n = a.filter((r) => r.right).length;
+                return (
+                  "<p>" +
+                  t +
+                  " · " +
+                  n +
+                  "/" +
+                  a.length +
+                  '</p><progress max="' +
+                  a.length +
+                  '" value="' +
+                  n +
+                  '"></progress>'
+                );
+              })
+              .join("") +
+            "<h3>Time by difficulty</h3>" +
+            ["Easy", "Medium", "Hard"]
+              .map((l) => {
+                let a = rows.filter((r) => bank[r.i][2] === l);
+                return (
+                  "<p>" +
+                  l +
+                  " · " +
+                  a.length +
+                  " attempts · " +
+                  a.reduce((s, r) => s + r.time, 0) +
+                  " seconds</p>"
+                );
+              })
+              .join("") +
+            (miss.length
+              ? act(
+                  "Retry " + miss.length + " missed",
+                  'startSet("Mistakes",[' + miss + "])",
+                  "primary",
+                )
+              : "") +
+            recommend(rows.slice(-8)) +
+            "<h3>Recent answers</h3>" +
+            reviewRows(rows.slice(-12).reverse()))
+      );
+    }
+    function searchBank() {
+      let ids = bank
+        .map((q, i) => i)
+        .filter(
+          (i) =>
+            [0, 2].every(
+              (k) =>
+                !document.querySelector("#filter" + k).value ||
+                bank[i][k] === document.querySelector("#filter" + k).value,
+            ) &&
+            bank[i]
+              .slice(0, 4)
+              .join(" ")
+              .toLowerCase()
+              .includes(document.querySelector("#keyword").value.toLowerCase()),
+        );
+      document.querySelector("#bankList").innerHTML = ids.length
+        ? act(
+            "Practice all " + ids.length,
+            'startSet("Question bank",[' + ids + "])",
+            "primary",
+          ) +
+          ids
+            .map(
+              (i) =>
+                '<article class="panel"><small>' +
+                bank[i].slice(0, 3).join(" · ") +
+                "</small><p>" +
+                bank[i][3] +
+                "</p>" +
+                act("Try question", 'startSet("Practice",[' + i + "])") +
+                "</article>",
+            )
+            .join("")
+        : "<p>No results. Clear your search or broaden the filters.</p>";
+    }
+    function vocabulary() {
+      let w = words[wordIndex];
+      return (
+        '<h2>Vocabulary</h2><p>Flip a card, test your recall, or match terms with definitions.</p><div class="row">' +
+        act("Flashcards", "learn=false;render()") +
+        act("Learn", "learn=true;render()") +
+        link("matchwords", "Match", "btn") +
+        '</div><div class="panel"><small>' +
+        (wordIndex + 1) +
+        " / " +
+        words.length +
+        "</small><h2>" +
+        w[0] +
+        "</h2>" +
+        (learn
+          ? words
+              .map(([a, v], i) =>
+                act(
+                  v,
+                  "document.querySelector('#reply').textContent=" +
+                    (i === wordIndex ? "'Correct!'" : "'Try again.'"),
+                  "option",
+                ),
+              )
+              .join("")
+          : "<details><summary>Reveal meaning</summary>" +
+            w[1] +
+            "</details>") +
+        '<p id="reply" role="status"></p>' +
+        act(
+          "Next word",
+          "wordIndex=(wordIndex+1)%words.length;render()",
+          "primary",
+        ) +
+        "</div>"
+      );
+    }
+    function matching() {
+      let ids = [0, 1, 2, 3, 4, 5].filter((k) => !matched.includes(k));
+      return (
+        "<h2>Match words</h2><p>Choose a word, then its definition.</p>" +
+        (ids.length
+          ? '<div class="pairs"><div>' +
+            ids
+              .map((k) =>
+                act(
+                  words[k][0],
+                  "choiceWord=" + k + ";render()",
+                  choiceWord === k ? "option primary" : "option",
+                ),
+              )
+              .join("") +
+            "</div><div>" +
+            [3, 5, 0, 4, 1, 2]
+              .filter((k) => ids.includes(k))
+              .map((k) => act(words[k][1], "matchWord(" + k + ")", "option"))
+              .join("") +
+            '</div></div><p id="reply" role="status"></p>'
+          : "<p>All six matched!</p>" +
+            act("Play again", "matched=[];render()"))
+      );
+    }
+    function matchWord(k) {
+      if (k !== choiceWord) {
+        document.querySelector("#reply").textContent =
+          choiceWord == null
+            ? "Select a word first."
+            : "Try a different definition.";
+        return;
+      }
+      matched.push(k);
+      choiceWord = null;
+      render();
+    }
+    const lessons = [
+      "Set two expressions equal when they describe the same quantity. Solve for the variable, then check which value the question asks for.",
+      "Read the sentences without the transition. Decide whether the second idea adds, contrasts, or follows from the first.",
+      "Turn a percentage change into a multiplier. A 15% decrease means multiplying by 0.85. Divide by that multiplier to recover an original price.",
+      "Ignore phrases beginning with “of” while checking subject and verb agreement. For opening modifiers, identify who performed the action.",
+      "A quadratic with a repeated root has a discriminant of zero. You can also complete the square to identify its vertex.",
+      "Identify the claim and what could also explain it. Look for a comparison that changes just the factor under study.",
+    ];
+    function consult() {
+      return `<h2>Plan a tutoring conversation</h2><p>Build a short brief to share with SATLAB. Choose a preferred time to discuss. This does not reserve a tutor or send a request.</p><form class="prefs panel" onsubmit="makeBrief(event,this)"><label>Who is this for?<select name="person"><option>Myself</option><option>My child</option><option>Another student</option></select></label><label>Test<select name="test">${tracks.map((t, i) => "<option " + (i === track() ? "selected" : "") + ">" + t + "</option>").join("")}</select></label><label>Focus<select name="focus"><option>Math</option><option>Reading and writing</option><option>Both subjects</option><option>Timing and confidence</option></select></label><label>Preferred format<select name="method"><option>Online</option><option>In person</option><option>Flexible</option></select></label><label>Preferred meeting time (your local time)<input name="time" type="datetime-local" min="${day()}T00:00" required></label><button class="primary">Prepare consultation brief</button></form><div id="brief"></div><p>Office hours · Monday–Friday, 9 am–6 pm · Flushing, NY</p><div class="row"><a class="btn primary" href="tel:+17183133888">Call (718) 313-3888</a><a class="btn" href="https://www.satlab.us/aboutUs">SATLAB contact form ↗</a></div><details><summary>What should I ask about?</summary>Ask about tutor experience, availability, progress reports, pricing, cancellation terms, and any written score guarantee. SATLAB availability and guarantees have not been verified.</details>`;
+    }
+    function makeBrief(e, f) {
+      e.preventDefault();
+      let d = new Date(f.time.value);
+      if (d <= new Date()) {
+        f.time.setCustomValidity("Choose a future time.");
+        f.time.reportValidity();
+        f.time.oninput = () => f.time.setCustomValidity("");
+        return;
+      }
+      let s =
+        "I would like to discuss " +
+        f.test.value +
+        " tutoring for " +
+        f.person.value.toLowerCase() +
+        ". My focus is " +
+        f.focus.value.toLowerCase() +
+        ". Preferred format: " +
+        f.method.value +
+        ". Could we speak on " +
+        d.toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" }) +
+        " (" +
+        Intl.DateTimeFormat().resolvedOptions().timeZone +
+        ")? Please confirm availability and fees.";
+      document.querySelector("#brief").innerHTML =
+        '<h3>Your draft</h3><textarea aria-label="Consultation draft" id="draft">' +
+        esc(s) +
+        "</textarea>" +
+        act("Copy draft", "copyBrief()") +
+        '<p id="reply" role="status">Paste the brief into SATLAB’s contact form or use it when calling.</p>';
+      document.querySelector("#brief").scrollIntoView({ block: "center" });
+    }
+    async function copyBrief() {
+      let field = document.querySelector("#draft");
+      field.select();
+      try {
+        await navigator.clipboard.writeText(field.value);
+        document.querySelector("#reply").textContent =
+          "Copied. No message sent.";
+      } catch {
+        document.querySelector("#reply").textContent =
+          "Use your device’s Copy command on the selected text.";
+      }
+    }
+    function lab(page) {
+      if (page === "diagnostic")
+        return (
+          "<h2>Find your starting point</h2><p>Answer four sample questions. The first two answers determine the difficulty of the next two. You’ll get a practice plan based on your results.</p>" +
+          act("Start diagnostic", 'startSet("Diagnostic",[0,1])', "primary") +
+          (db.diagnosis ? recommend(db.diagnosis) : "")
+        );
+      if (page === "bank")
+        return (
+          '<h2>Digital SAT question bank</h2><p>Filter 12 original sample questions.</p><div class="actions"><input id="keyword" type="search" aria-label="Search topics" placeholder="Search a skill…" oninput="searchBank()">' +
+          [0, 2]
+            .map(
+              (k, j) =>
+                '<select id="filter' +
+                k +
+                '" aria-label="' +
+                (j ? "Difficulty" : "Subject") +
+                '" onchange="searchBank()"><option value="">' +
+                (j ? "All levels" : "All subjects") +
+                "</option>" +
+                [...new Set(bank.map((q) => q[k]))]
+                  .map((v) => "<option>" + v + "</option>")
+                  .join("") +
+                "</select>",
+            )
+            .join("") +
+          '</div><div id="bankList"></div>'
+        );
+      if (page === "words") return vocabulary();
+      if (page === "matchwords") return matching();
+      if (page === "report") return analytics();
+      if (page === "lessons")
+        return (
+          "<h2>Strategy lessons</h2><p>Read a short strategy and try it on a question.</p>" +
+          lessons
+            .map(
+              (t, i) =>
+                "<details><summary>" +
+                bank[i][1] +
+                "</summary><p>" +
+                t +
+                "</p>" +
+                act("Try this skill", 'startSet("Lesson",[' + i + "])") +
+                "</details>",
+            )
+            .join("")
+        );
+      if (page === "tutoring") return consult();
+      if (page === "set") return setPage();
+      if (page === "rush" || page === "hard")
+        return page === "rush"
+          ? "<h2>Speed drill</h2><p>Three questions, 30 seconds each. An unanswered question counts as missed. The clock runs when you leave.</p>" +
+              act("Begin drill", 'startSet("Speed drill",[0,3,6])', "primary")
+          : "<h2>Challenge questions</h2><p>Four advanced problems with explanations.</p>" +
+              act(
+                "Start challenge",
+                'startSet("Challenge",[4,5,8,9])',
+                "primary",
+              );
+      return "";
+    }
+
     function render() {
       clearInterval(timer);
       let [page, id, num] = location.hash.slice(1).split("/"),
@@ -2861,13 +4003,53 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
           link("help", "Help Center", "link") +
           '</div><p>Public catalog from <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a> · December 27, 2026. Open a course for full access on SATLAB.</p>' +
           body;
+      if (page === "match")
+        body =
+          "<h2>" +
+          tracks[track()] +
+          " courses</h2><p>Choose a course to view its details and practice options.</p>" +
+          grid(track() === 1 ? [1, 2] : [track()]) +
+          link("courses", "Browse all courses →", "link");
+      if (page === "practice")
+        body =
+          "<h2>Digital SAT practice</h2><p>Choose a tool or start a course sample below.</p>" +
+          labMenu() +
+          (db.drill && db.drill.j < db.drill.ids.length
+            ? link("set", "Resume " + esc(db.drill.kind), "btn")
+            : "") +
+          "<hr>" +
+          body;
+      if (page === "progress")
+        body =
+          '<div class="actions">' +
+          link("report", "Practice analytics →") +
+          link("diagnostic", "Diagnostic & plan", "btn") +
+          "</div>" +
+          body;
+
+      let tool = lab(page);
+      if (tool)
+        body = (["tutoring", "set"].includes(page) ? "" : labMenu()) + tool;
       app.innerHTML = body
         ? '<div class="wrap section ' +
-          (catalog ? "" : "narrow") +
+          (catalog || page === "match" ? "" : "narrow") +
           '">' +
           body +
           "</div>"
-        : studentHome();
+        : page === "today"
+          ? studentHome()
+          : landing();
+      if (page === "bank") searchBank();
+      const demo = app.querySelector(".demo");
+      if (demo && window.IntersectionObserver) {
+        const observer = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) {
+            demo.classList.add("in");
+            observer.disconnect();
+          }
+        });
+        observer.observe(demo);
+      }
       if (catalog) {
         format.value =
           page === "live" ? "Live" : page === "self" ? "Self-paced" : "";
