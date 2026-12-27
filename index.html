@@ -824,7 +824,7 @@
     }
     :root {
       --ink: #19192b;
-      --pop: #473bde;
+      --pop: #08664f;
       --paper: #fffcf6;
       --line: #dededb;
       --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
@@ -917,7 +917,7 @@
     .primary:hover {
       background: #3225c2;
       color: white;
-      box-shadow: 0 5px 14px #473bde33;
+      box-shadow: 0 5px 14px #08664f33;
     }
     h1,
     h2,
@@ -960,7 +960,7 @@
       display: grid;
       align-items: center;
       grid-template-columns: 51% 49%;
-      background: linear-gradient(125deg, #c1e5ff, #e4f5ff 52%, #b9dfff);
+      background: linear-gradient(125deg, #b4ebd2, #e3f8de 52%, #c3f3e0);
       border-radius: 28px;
       padding: 34px 4%;
       overflow: hidden;
@@ -2061,6 +2061,438 @@
     article.panel {
       margin-top: 16px;
     }
+    :root {
+      --paper: #f6f8f4;
+      --ink: #122e27;
+      --pop: #08664f;
+      --line: #dbe4dc;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .wrap {
+      width: min(92%, 1180px);
+    }
+    header {
+      background: #103c32;
+      color: white;
+      z-index: 10;
+    }
+    .logo,
+    .logo span,
+    .logo:hover {
+      color: white;
+    }
+    .logo rect {
+      fill: #e6f987;
+    }
+    .logo path {
+      stroke: #103c32;
+    }
+    .logo circle {
+      fill: #278265;
+    }
+    header .contactLink {
+      display: none;
+    }
+    header nav a,
+    header nav a[aria-current],
+    header nav a:hover {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: #e0eee7;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+    }
+    header nav a[aria-current] {
+      background: #dff88a;
+      color: #13392f;
+    }
+    header nav a:hover {
+      background: #28604f;
+      color: white;
+    }
+    header nav a:after {
+      display: none;
+    }
+    .avatar {
+      background: #c3ecce;
+      color: var(--ink);
+    }
+    header .profile {
+      color: white;
+    }
+    .profile .xp {
+      color: #ddf789;
+      order: 3;
+      margin-left: auto;
+    }
+    .accountName {
+      order: 2;
+    }
+    .profile {
+      width: 100%;
+    }
+    .student {
+      padding-top: 36px;
+    }
+    .greet {
+      margin-bottom: 24px;
+    }
+    .track {
+      background: white;
+      border-color: #cddbd1;
+    }
+    .intro h1 {
+      font-size: clamp(36px, 3.7vw, 59px);
+      line-height: 1.05;
+      color: #113c32;
+    }
+    .mission {
+      border-radius: 23px;
+      min-height: 438px;
+      padding: 32px 3.4%;
+    }
+    .kicker {
+      color: #12513e;
+    }
+    .kicker span {
+      background: #e7fb87;
+    }
+    .intro p,
+    .sheet .qtop strong,
+    .link,
+    .head a,
+    .deadline a,
+    small,
+    .task:hover,
+    .example b,
+    .link:hover,
+    a:hover {
+      color: #08664f;
+    }
+    .sheet {
+      box-shadow: 0 12px 30px #08352917;
+      border-radius: 18px;
+    }
+    .sheet .segments i.on {
+      background: #159470;
+    }
+    .choices label:has(:enabled):hover,
+    .choices label:has(:checked:not(:disabled)) {
+      background: #e5f8eb;
+      border-color: #087659;
+    }
+    .choices b,
+    .days b {
+      background: #edf3ef;
+      color: #2b483e;
+    }
+    .days .played {
+      background: #d7f585;
+    }
+    .choices label:has(:checked) b {
+      background: #08664f;
+      color: white;
+    }
+    .sheet button:disabled {
+      background: #e3ede7;
+      color: #3a594c;
+    }
+    .primary:hover,
+    .sheet .primary:hover:enabled {
+      background: #064d39;
+      color: white;
+    }
+    .primary:disabled:hover {
+      background: #e3ede7;
+      color: #3a594c;
+    }
+    .below {
+      margin-top: 27px;
+      gap: 24px;
+      grid-template-columns: 1.32fr 1fr;
+    }
+    .path,
+    .week {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 24px;
+    }
+    .path h3,
+    .week .head h3 {
+      font-size: 23px;
+    }
+    .path .head {
+      margin-bottom: 8px;
+    }
+    .task {
+      font-size: 17px;
+      padding: 13px 0;
+    }
+    .task i {
+      background: #e0f1e6;
+      color: #16624b;
+      width: 47px;
+      height: 47px;
+      border-radius: 13px;
+    }
+    .t1 i {
+      background: #fff3bc;
+      color: #685213;
+    }
+    .t2 i {
+      background: #e3f6a9;
+      color: #2e5a31;
+    }
+    .task small,
+    p {
+      color: #50675c;
+    }
+    .week progress {
+      accent-color: #11805b;
+    }
+    .more {
+      margin: 24px 0;
+    }
+    .numbers,
+    .demo {
+      background: #103c32;
+    }
+    .numbers a {
+      color: white;
+    }
+    .figures div b,
+    .figures div:nth-child(n) b {
+      color: #e6fa96;
+    }
+    .numbers p {
+      color: #d8eade;
+    }
+    .discovery {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      align-items: center;
+      gap: 5%;
+      padding: 28px 0;
+    }
+    .discovery h3 {
+      font-size: 34px;
+    }
+    .discovery #finder {
+      background: #e4f3cb;
+      padding: 24px;
+      border-radius: 18px;
+    }
+    .discovery #finder:before {
+      border-color: #d1e9a6;
+    }
+    .stage,
+    .stage button,
+    #finder h2,
+    .pick span {
+      color: #174434;
+    }
+    .demo {
+      border-radius: 22px;
+      padding: 36px 0;
+    }
+    .demoHead h2 {
+      font:
+        750 30px/1.1 "DM Sans",
+        sans-serif;
+      letter-spacing: -0.04em;
+    }
+    .demoHead p {
+      color: #e0f1e6;
+    }
+    .bar {
+      background: #e8f4ea;
+    }
+    .exam-mode header {
+      display: none;
+    }
+    .exam-mode {
+      padding-left: 0;
+    }
+    .card:hover,
+    button:hover,
+    .btn:hover {
+      border-color: #188161;
+      color: #085741;
+    }
+    .btn.primary:hover,
+    button.primary:enabled:hover {
+      color: white;
+    }
+    .profile:hover {
+      color: #dff88a;
+    }
+    .narrow .path {
+      margin-top: 24px;
+    }
+    @media (min-width: 941px) {
+      body {
+        padding-left: 222px;
+      }
+      header {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 222px;
+        height: 100dvh;
+        overflow: auto;
+      }
+      header .wrap.row {
+        display: flex;
+        flex-flow: column nowrap;
+        align-items: stretch;
+        gap: 32px;
+        justify-content: flex-start;
+        width: auto;
+        min-height: 100%;
+        padding: 29px 16px 20px;
+      }
+      header .logo {
+        margin-left: 12px;
+        font-size: 24px;
+      }
+      header nav {
+        display: grid;
+        gap: 6px;
+      }
+      header nav a:nth-child(7) {
+        margin-top: 20px;
+      }
+      header .wrap > .row {
+        margin-top: auto;
+        border-top: 1px solid #ffffff38;
+        padding-top: 18px;
+      }
+      .profile {
+        gap: 8px;
+        font-size: 13px;
+      }
+      .avatar {
+        width: 33px;
+        height: 33px;
+      }
+    }
+    @media (min-width: 941px) and (max-width: 1160px) {
+      .mission {
+        grid-template-columns: 45% 55%;
+        padding: 22px;
+      }
+      .intro h1 {
+        font-size: 3.2vw;
+      }
+      .intro p {
+        font-size: 13px;
+      }
+      .sheet {
+        padding: 18px;
+      }
+      .choices label {
+        font-size: 15px;
+        gap: 6px;
+        padding: 8px;
+      }
+      .below {
+        grid-template-columns: 1.1fr 1fr;
+      }
+      .path,
+      .week {
+        padding: 16px;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .head {
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 940px) {
+      header .profile {
+        width: auto;
+      }
+      .accountName {
+        display: none;
+      }
+      header nav.open {
+        top: 68px;
+        max-height: 80vh;
+        overflow: auto;
+        background: #103c32;
+        gap: 4px;
+        padding: 10px 4% 20px;
+      }
+      #menu {
+        color: #103c32;
+      }
+      header .wrap.row {
+        min-height: 68px;
+      }
+      .student {
+        padding-top: 22px;
+      }
+      .intro h1 {
+        font-size: 4.1vw;
+      }
+    }
+    @media (max-width: 760px) {
+      .mission {
+        padding: 17px 12px 12px;
+      }
+      .intro h1 {
+        font-size: clamp(30px, 8.5vw, 41px);
+        max-width: 100%;
+      }
+      .path,
+      .week {
+        padding: 15px;
+      }
+      .discovery {
+        display: block;
+      }
+      .task i {
+        width: 40px;
+        height: 40px;
+      }
+      .task small {
+        font-size: 14px;
+      }
+      .discovery #finder {
+        margin-top: 24px;
+        padding: 17px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .below {
+        margin-top: 18px;
+      }
+      .student {
+        padding-top: 16px;
+      }
+      .greet {
+        margin-bottom: 14px;
+      }
+      .demoHead h2 {
+        font-size: 25px;
+      }
+      .demo {
+        padding: 22px 0;
+      }
+      .sheet {
+        padding: 17px;
+      }
+    }
   </style>
   <header>
     <div class="wrap row">
@@ -2077,15 +2509,143 @@
         >SAT<span>LAB</span></a
       >
       <nav id="nav">
-        <a href="#today">My day</a><a href="#live">Live Courses</a
-        ><a href="#assignments">Assignments</a><a href="#practice">Practice</a
-        ><a href="#exams">Mock exams</a><a href="#progress">My progress</a
-        ><a href="#tutoring" class="mobileTutor">Tutoring</a>
+        <a href="#today"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z" /></svg
+          >My day</a
+        ><a href="#live"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 5H16V19H3ZM16 10L22 7V17L16 14Z" /></svg
+          >Live Courses</a
+        ><a href="#assignments"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 5H4V21H20V5H16M8 3H16V7H8ZM8 14L11 17L16 11" /></svg
+          >Assignments</a
+        ><a href="#practice"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 21L5 15L17 3L21 7L9 19ZM14 6L18 10" /></svg
+          >Practice</a
+        ><a href="#exams"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 7A7 7 0 1 0 12.01 7M9 3H15M12 3V7M12 14L15 11" /></svg
+          >Mock exams</a
+        ><a href="#progress"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 20H21M6 16V10M12 16V4M18 16V8" /></svg
+          >My progress</a
+        ><a href="#library"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 3H18V21L12 16L6 21Z" /></svg
+          >Saved items</a
+        ><a href="#tutoring"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M2 9L12 4L22 9L12 14ZM6 12V17Q12 22 18 17V12M22 9V16"
+            /></svg
+          >Tutoring</a
+        ><a href="#help"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 2A10 10 0 1 0 12.01 2M9 9Q9 6 12 6Q17 7 13 11L12 13M12 17V17.5"
+            /></svg
+          >Help</a
+        >
       </nav>
       <div class="row">
         <a href="#tutoring" class="contactLink">Talk to a tutor</a
         ><a class="profile" href="#profile" aria-label="My profile"
           ><span id="xp" class="xp"></span
+          ><span class="accountName">My profile</span
           ><span class="avatar"
             ><svg
               width="24"
@@ -2238,9 +2798,9 @@
       '<a class="' + cl + '" href="#' + to + '">' + label + "</a>";
     const mode = (i) => (i === 1 ? "Self-paced" : "Live");
     const colors = [
-      "#a995ff",
+      "#bcebcf",
       "#77dfbb",
-      "#ffae81",
+      "#f5de72",
       "#ffdd67",
       "#9fd6ff",
       "#f9aace",
@@ -2250,7 +2810,7 @@
       let pics = [
         '<g transform="rotate(-12)"><rect x="-52" y="-63" width="112" height="137" rx="9" fill="#25204a"/><rect x="-58" y="-69" width="112" height="137" rx="9" fill="white"/><path d="M-39-45H29M-39-33H7"/><path d="M-14 29V-14M-38 16H30M-37-12Q-9 63 28-16" fill="none" stroke="#6942db"/><path d="M-36 46h58" stroke="#ff8464" stroke-width="10"/></g><g transform="translate(55 8) rotate(32)"><path d="M-10-63H10V44L0 68-10 44Z" fill="#ffdf47"/><path d="M-10-51H10M-10 44H10M0 44V-51"/><path d="M-5 57H5L0 68Z"/></g>',
         '<g transform="rotate(8)"><path d="M-80-38H80V56H-80Z" fill="#1b3d33"/><path d="M-73-54Q-32-62 0-39Q35-62 73-54V39Q30 31 0 50Q-41 32-73 39ZM0-39V50" fill="#fffdf3"/><path d="M-57-28l37 7M-57-10l37 7M-57 8l37 7M17-22l38-8M17-4l38-8M17 14l38-8"/><path d="M28-52v43l11-13 10 8v-44" fill="#ff7454"/></g>',
-        '<g transform="rotate(-9)"><rect x="-58" y="-61" width="118" height="125" rx="13" fill="#6857db"/><rect x="-58" y="-61" width="118" height="28" rx="10" fill="#fff"/><path d="M-30-71v22M30-71v22"/><circle cy="14" r="37" fill="#ffdc4c"/><path d="M-17 15l12 12 24-30" stroke-width="8" fill="none"/></g>',
+        '<g transform="rotate(-9)"><rect x="-58" y="-61" width="118" height="125" rx="13" fill="#1d806b"/><rect x="-58" y="-61" width="118" height="28" rx="10" fill="#fff"/><path d="M-30-71v22M30-71v22"/><circle cy="14" r="37" fill="#ffdc4c"/><path d="M-17 15l12 12 24-30" stroke-width="8" fill="none"/></g>',
         '<g transform="rotate(12)"><path d="M-78 55L0-70L78 55Z" fill="#fc865a"/><path d="M-28 26L0-18L28 26Z" fill="#fff"/><path d="M-53 39v14M-36 43v10M-18 39v14M0 43v10M18 39v14M36 43v10M53 39v14"/><circle cx="49" cy="-34" r="26" fill="#a08aff"/></g>',
         '<g transform="rotate(-12)"><rect x="-51" y="-68" width="105" height="137" rx="15" fill="#ffcb45"/><rect x="-35" y="-50" width="74" height="32" rx="5" fill="white"/><path d="M-31 1h8M0 1h8M28 1h8M-31 23h8M0 23h8M28 23h8M-31 45h8M0 45h8M28 45h8" stroke-width="10"/></g>',
         '<path d="M-64-32L0-68L64-32V32L0 68L-64 32Z" fill="#ffe379"/><path d="M0 3L64-32V32L0 68Z" fill="#8377e9"/><path d="M0 3L-64-32V32L0 68Z" fill="#fff"/><path d="M-32-50L32-14V50M32-50L-32-14V50M-64 0L0 36L64 0" fill="none"/>',
@@ -2661,23 +3221,18 @@ ${db.undoStudy && !db.planned[db.undoStudy.kind + db.undoStudy.i] ? act("Undo re
         "</strong> The line rises 4 units as x increases by 2. Its slope is 4 ÷ 2 = 2.";
       document.querySelector(".plot").classList.add("solved");
     }
-    function landing() {
-      const below = studentHome().split('<section class="more">')[1];
-      return `<div class="welcomePage"><div class="wrap lead">
-<div class="pitch"><h1>Test prep that <em>fits your goals.</em></h1><p>Get ready for the Digital SAT, SSAT, or state tests. Start with three questions and see what to practice next.</p><div class="row">${link("today", total() ? "Continue practicing →" : "Start practicing →")}${link("diagnostic", "Take a diagnostic", "btn")}</div><div class="caption">3-minute challenge &nbsp; · &nbsp; No sign-in needed</div></div>
-<section id="finder" tabindex="-1" aria-live="polite">${finder()}</section></div>
-<section class="demo"><div class="wrap"><div class="demoHead"><h2>Try a Digital SAT question.</h2><p>Choose an answer to see the steps.</p></div>
-<div class="paperDemo"><div class="bar"><strong>Math</strong><span>Linear functions &nbsp; / &nbsp; Sample question</span></div><div class="spread"><svg class="plot" viewBox="0 0 365 244" role="img" aria-label="Line through the points (1, 3) and (3, 7)"><defs><pattern id="gridlines" width="40" height="20" patternUnits="userSpaceOnUse" x="60" y="200"><path d="M40 0H0V20" fill="none" stroke="#d6d5e3"/></pattern></defs><rect x="20" y="20" width="320" height="200" fill="url(#gridlines)"/><path d="M20 200H340M60 220V12" stroke="#332a4a" stroke-width="1.6"/><g font-size="13" fill="#352554">${[1, 2, 3, 4, 5, 6].map((j) => '<text x="' + (56 + j * 40) + '" y="218">' + j + '</text><text x="42" y="' + (204 - j * 20) + '">' + j + "</text>").join("")}<text x="345" y="204">x</text><text x="55" y="10">y</text></g><path class="trace" d="M20 220L220 20" stroke="#6b43ce" stroke-width="4"/><path class="hint" d="M100 140H180V60" stroke="#df650b" stroke-width="3" stroke-dasharray="6 4" fill="none"/><g fill="#442071"><circle cx="100" cy="140" r="5"/><circle cx="180" cy="60" r="5"/><text x="111" y="158">(1, 3)</text><text x="193" y="65">(3, 7)</text></g></svg>
+    function extraPractice() {
+      return `<section class="discovery"><div><h3>Find your next course</h3><p>Explore the Digital SAT, SSAT, or state tests by grade.</p>${link("diagnostic", "Take a diagnostic →", "link")}</div><section id="finder" tabindex="-1" aria-live="polite">${finder()}</section></section><section class="demo"><div class="wrap"><div class="demoHead"><h2>Try a Digital SAT question.</h2><p>Choose an answer to see the steps.</p></div>
+<div class="paperDemo"><div class="bar"><strong>Math</strong><span>Linear functions &nbsp; / &nbsp; Sample question</span></div><div class="spread"><svg class="plot" viewBox="0 0 365 244" role="img" aria-label="Line through the points (1, 3) and (3, 7)"><defs><pattern id="gridlines" width="40" height="20" patternUnits="userSpaceOnUse" x="60" y="200"><path d="M40 0H0V20" fill="none" stroke="#d6d5e3"/></pattern></defs><rect x="20" y="20" width="320" height="200" fill="url(#gridlines)"/><path d="M20 200H340M60 220V12" stroke="#332a4a" stroke-width="1.6"/><g font-size="13" fill="#352554">${[1, 2, 3, 4, 5, 6].map((j) => '<text x="' + (56 + j * 40) + '" y="218">' + j + '</text><text x="42" y="' + (204 - j * 20) + '">' + j + "</text>").join("")}<text x="345" y="204">x</text><text x="55" y="10">y</text></g><path class="trace" d="M20 220L220 20" stroke="#087762" stroke-width="4"/><path class="hint" d="M100 140H180V60" stroke="#bd8100" stroke-width="3" stroke-dasharray="6 4" fill="none"/><g fill="#18473e"><circle cx="100" cy="140" r="5"/><circle cx="180" cy="60" r="5"/><text x="111" y="158">(1, 3)</text><text x="193" y="65">(3, 7)</text></g></svg>
 <div class="example"><h3>What is the slope of the line shown?</h3><div>${["1/2", "2", "3", "4"].map((v, k) => act("<b>" + "ABCD"[k] + "</b> " + v, "sampleCheck(" + k + ")")).join("")}</div><p id="explanation" role="status">Use the two labeled points to compare the change in y with the change in x.</p></div></div></div></div></section>
-<div class="wrap"><section class="more"><h2>Build your study plan</h2><p>Check your starting point, focus on one skill, or talk through options with SATLAB.</p><div class="grid">${pathRow("diagnostic", "Find your focus", "4-question diagnostic", 0)}${pathRow("bank", "Practice a skill", "Filter by topic and difficulty", 1)}${pathRow("tutoring", "Plan a consultation", "Prepare a request and call", 2)}</div></section><section class="more">${below}</div>`;
+`;
     }
-
     function studentHome() {
       let d = dailyState(),
         left = db.date
           ? (Date.parse(db.date) - Date.parse(day())) / 86400000
           : -1;
-      return `<div class="wrap student"><div class="greet"><h2>${db.nickname ? "Hi, " + esc(db.nickname) + "!" : total() ? "Welcome back!" : "Let’s practice!"}</h2>${picker()}</div><div class="mission"><div class="intro"><div class="kicker"><span>✦</span> Daily challenge · Sample</div><h1>${d.j === 3 ? "Challenge complete!" : d.a.length ? "Keep going." : "Ready for a<br>quick challenge?"}</h1><p>3 questions &nbsp; · &nbsp; 3 min &nbsp; · &nbsp; 30 XP</p></div>${landscape}<section class="sheet" tabindex="-1" aria-live="polite" aria-label="Daily practice">${challenge()}</section></div><div class="below">${pathList()}<div>${week()}<div class="deadline">${left >= 0 ? (left ? left + " days until your test" : "Test day is here!") : "Planning for test day?"} ${link("profile", left >= 0 ? "Edit date" : "Set a date", "link")}</div></div></div><section class="more"><div class="head"><h3>Featured courses</h3>${link("courses", "All 7 courses →", "link")}</div>${grid([0, 2, 3])}<p>Course details from <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a> · December 27, 2026. Practice here uses sample questions. Progress stays in this browser.</p></section><section class="numbers"><h3>Practice smart, learn fast.</h3><div class="figures"><div><b>500K+</b>Active users</div><div><b>1,000+</b>Courses</div><div><b>100K+</b>Questions</div><div><b>98%</b>Satisfaction</div></div><p>Figures reported by <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a>. The public catalog currently lists 1 self-paced course and 6 live courses.</p></section></div>`;
+      return `<div class="wrap student"><div class="greet"><h2>${db.nickname ? "Hi, " + esc(db.nickname) + "!" : total() ? "Welcome back!" : "My study day"}</h2>${picker()}</div><div class="mission"><div class="intro"><div class="kicker"><span>✦</span> Daily challenge</div><h1>${d.j === 3 ? "Challenge complete!" : d.a.length ? "Keep going." : "Three questions.<br>Let’s go."}</h1><p>3 questions &nbsp; · &nbsp; 3 min &nbsp; · &nbsp; 30 XP</p></div>${landscape}<section class="sheet" tabindex="-1" aria-live="polite" aria-label="Daily practice">${challenge()}</section></div><div class="below">${pathList()}<div>${week()}<div class="deadline">${left >= 0 ? (left ? left + " days until your test" : "Test day is here!") : "Planning for test day?"} ${link("profile", left >= 0 ? "Edit date" : "Set a date", "link")}</div></div></div><section class="more"><div class="head"><h3>Featured courses</h3>${link("courses", "All 7 courses →", "link")}</div>${grid([0, 2, 3])}<p>Course details from <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a> · December 27, 2026. Practice here uses sample questions. Progress stays in this browser.</p></section>${extraPractice()}<section class="numbers"><h3>Practice smart, learn fast.</h3><div class="figures"><div><b>500K+</b>Active users</div><div><b>1,000+</b>Courses</div><div><b>100K+</b>Questions</div><div><b>98%</b>Satisfaction</div></div><p>Figures reported by <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a>. The public catalog currently lists 1 self-paced course and 6 live courses.</p></section></div>`;
     }
     function stats() {
       return (
@@ -2693,15 +3248,15 @@ ${db.undoStudy && !db.planned[db.undoStudy.kind + db.undoStudy.i] ? act("Undo re
         study("history")
       );
     }
-    const landscape = `<svg class="land" viewBox="0 0 1050 280" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hill" x2=".3" y2="1"><stop stop-color="#8fdacf"/><stop offset="1" stop-color="#42adaf"/></linearGradient><g id="fir"><path d="M0 0l-10 24h5l-10 21h30L5 24h5Z" fill="#246394"/><path d="M0 0v45h15L5 24h5Z" fill="#16477e"/></g><g id="cloud" fill="white"><path d="M0 20Q4 5 23 11C30-9 61-7 64 11Q81 4 90 20Z"/></g></defs>
+    const landscape = `<svg class="land" viewBox="0 0 1050 280" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hill" x2=".3" y2="1"><stop stop-color="#8fdacf"/><stop offset="1" stop-color="#42adaf"/></linearGradient><g id="fir"><path d="M0 0l-10 24h5l-10 21h30L5 24h5Z" fill="#12594e"/><path d="M0 0v45h15L5 24h5Z" fill="#0b423d"/></g><g id="cloud" fill="white"><path d="M0 20Q4 5 23 11C30-9 61-7 64 11Q81 4 90 20Z"/></g></defs>
 <circle cx="481" cy="110" r="54" fill="#fff6be"/><circle cx="481" cy="110" r="43" fill="#ffce58"/><use href="#cloud" x="38" y="80"/><use href="#cloud" x="587" y="41"/><use href="#cloud" x="262" y="111"/>
-<path fill="#a9bff9" d="M0 168L130 112 217 170 293 136 335 149 449 98 545 154 669 75 760 106L1050 120V280H0Z"/>
-<path fill="#697cdb" d="M230 210L450 51 510 117 538 98 667 204Z"/><path fill="#4559bb" d="M450 51L421 132 449 121 416 198 632 202 538 98 510 117Z"/><path fill="white" d="M450 51L384 99 423 89 428 106 451 83 485 90Z"/>
-<path stroke="#20396f" stroke-width="4" d="M450 52V3"/><path fill="#ff644c" d="M451 4Q470 11 498 3L488 16 499 25Q470 33 451 25Z"/>
-<path d="M0 121Q160 195 322 158T760 179L1050 105V280H0Z" fill="url(#hill)"/><path d="M0 202Q141 134 304 201T760 146V280H0Z" fill="#388ca3"/>
-<path d="M0 214Q258 268 424 178Q554 114 760 178L1050 118V280H0" fill="#75ceab"/><path d="M402 280Q265 248 452 213T506 160Q586 172 472 212T534 280Z" fill="#ffedbd"/>
+<path fill="#8dccae" d="M0 168L130 112 217 170 293 136 335 149 449 98 545 154 669 75 760 106L1050 120V280H0Z"/>
+<path fill="#439982" d="M230 210L450 51 510 117 538 98 667 204Z"/><path fill="#216c63" d="M450 51L421 132 449 121 416 198 632 202 538 98 510 117Z"/><path fill="white" d="M450 51L384 99 423 89 428 106 451 83 485 90Z"/>
+<path stroke="#20396f" stroke-width="4" d="M450 52V3"/><path fill="#f2b128" d="M451 4Q470 11 498 3L488 16 499 25Q470 33 451 25Z"/>
+<path d="M0 121Q160 195 322 158T760 179L1050 105V280H0Z" fill="url(#hill)"/><path d="M0 202Q141 134 304 201T760 146V280H0Z" fill="#298c76"/>
+<path d="M0 214Q258 268 424 178Q554 114 760 178L1050 118V280H0" fill="#89c885"/><path d="M402 280Q265 248 452 213T506 160Q586 172 472 212T534 280Z" fill="#ffedbd"/>
 ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use href="#fir" transform="translate(' + x + " " + (165 + (j % 4) * 19) + ") scale(" + (2.4 - (j % 5) * 0.38) + ')"/>').join("")}
-<path d="M0 236Q150 193 330 280H0M526 280Q650 191 760 209L1050 168V280Z" fill="#244e88"/><path d="M311 68q8-4 14 4 4-10 15-10M350 41q6-2 11 4 4-7 11-7" fill="none" stroke="#324876" stroke-width="3"/></svg>`;
+<path d="M0 236Q150 193 330 280H0M526 280Q650 191 760 209L1050 168V280Z" fill="#103e37"/><path d="M311 68q8-4 14 4 4-10 15-10M350 41q6-2 11 4 4-7 11-7" fill="none" stroke="#165d4f" stroke-width="3"/></svg>`;
     function card(i) {
       let c = courses[i];
       return link(
@@ -3908,7 +4463,7 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
       nav.classList.remove("open");
       menu.setAttribute("aria-expanded", "false");
       for (let a of nav.children)
-        if (a.hash === "#" + (page || "home"))
+        if (a.hash === "#" + (!page || page === "home" ? "today" : page))
           a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       if (catalog)
@@ -4124,9 +4679,7 @@ ${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use hr
           '">' +
           body +
           "</div>"
-        : page === "today"
-          ? studentHome()
-          : landing();
+        : studentHome();
       if (page === "bank") searchBank();
       const demo = app.querySelector(".demo");
       if (demo && window.IntersectionObserver) {
