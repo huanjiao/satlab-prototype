@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex" /><title>SATLAB Â· QuizBank</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #090f26;
+      color: #f5f6ff;
+      font:
+        16px/1.55 "Space Grotesk",
+        Arial,
+        sans-serif;
+    }
+    a,
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    a {
+      text-decoration: none;
+    }
+    button,
+    select,
+    input,
+    .btn {
+      background: #16213e;
+      border: 1px solid #405073;
+      padding: 12px 19px;
+      border-radius: 12px;
+    }
+    button,
+    a,
+    select {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    a:hover,
+    summary:hover {
+      color: #74fffb;
+    }
+    button:hover,
+    .btn:hover {
+      border-color: #75f6ff;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #ffbc54;
+      outline-offset: 4px;
+    }
+    .wrap {
+      width: min(1180px, 90%);
+      margin: auto;
+    }
+    header,
+    footer {
+      border-bottom: 1px solid #ffffff20;
+    }
+    .row,
+    nav,
+    .actions,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    header .row {
+      height: 82px;
+      justify-content: space-between;
+    }
+    nav {
+      gap: 30px;
+    }
+    nav a,
+    footer {
+      font-size: 15px;
+      color: #c5cee9;
+    }
+    nav a[aria-current],
+    small,
+    .link {
+      color: #82f9f3;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 26px;
+      letter-spacing: -1px;
+      font-weight: 700;
+      gap: 8px;
+    }
+    .logo span {
+      color: #6dfcf5;
+      margin-left: -8px;
+    }
+    .primary,
+    .primary:hover {
+      background: #72fff1;
+      color: #07142b;
+      border-color: transparent;
+      box-shadow: 0 0 30px #00ffff18;
+    }
+    .primary:hover {
+      background: white;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero {
+      background:
+        radial-gradient(ellipse at 77% 52%, #343679, transparent 48%),
+        linear-gradient(120deg, #090f26, #111a43);
+      border-bottom: 1px solid #ffffff20;
+      overflow: hidden;
+    }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 49% 51%;
+      align-items: center;
+      min-height: 510px;
+    }
+    .copy {
+      padding: 64px 0;
+      z-index: 1;
+    }
+    .art {
+      width: 110%;
+      margin-left: -5%;
+    }
+    h1,
+    h2,
+    h3 {
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(42px, 5.65vw, 78px);
+    }
+    h2 {
+      font-size: clamp(30px, 3vw, 44px);
+    }
+    h3 {
+      font-size: 26px;
+    }
+    p {
+      color: #bdc9e5;
+      margin: 18px 0 26px;
+      max-width: 60ch;
+    }
+    .copy p {
+      font-size: 19px;
+      max-width: 460px;
+    }
+    .copy .btn {
+      padding: 15px 23px;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .section {
+      padding: 50px 0 72px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 21px;
+    }
+    .card,
+    .panel,
+    details {
+      border-radius: 20px;
+      background: #121c38;
+      border: 1px solid #303c5f;
+      overflow: hidden;
+    }
+    .card {
+      display: block;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #9cadff;
+    }
+    .cover {
+      position: relative;
+      background: var(--bg);
+      height: 141px;
+      overflow: hidden;
+      color: #0c1633;
+    }
+    .cover svg {
+      position: absolute;
+      right: 0;
+      height: 100%;
+    }
+    .cover b {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      background: #ffffffd9;
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: 13px;
+    }
+    .inside {
+      padding: 23px;
+    }
+    .inside p {
+      margin: 10px 0 0;
+      font-size: 15px;
+    }
+    .inside span {
+      float: right;
+    }
+    .panel {
+      padding: clamp(20px, 4vw, 45px);
+      margin: 24px auto;
+    }
+    .narrow {
+      max-width: 800px;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 11px 0;
+    }
+    .good {
+      background: #16433e;
+      border-color: #71f6cc;
+    }
+    .bad {
+      background: #542941;
+      border-color: #ffa5cb;
+    }
+    button:disabled {
+      color: white;
+      cursor: default;
+    }
+    details {
+      margin: 12px auto;
+      padding: 20px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    footer {
+      border-top: 1px solid #303958;
+      padding: 32px 5%;
+      justify-content: center;
+    }
+    main {
+      min-height: 76vh;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+    .actions {
+      margin-bottom: 30px;
+    }
+    progress {
+      accent-color: #68f5ed;
+      width: 100%;
+    }
+    #menu {
+      display: none;
+    }
+    small {
+      font: 14px monospace;
+    }
+    #app:focus {
+      outline: none;
+    }
+    @media (max-width: 940px) {
+      nav {
+        display: none;
+      }
+      #menu {
+        display: block;
+        padding: 8px 12px;
+      }
+      nav.open {
+        display: grid;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        width: 100%;
+        background: #101a37;
+        padding: 24px 5%;
+        z-index: 4;
+        gap: 20px;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero .wrap {
+        grid-template-columns: 55% 45%;
+      }
+      .copy .btn {
+        padding: 12px;
+      }
+      .row {
+        gap: 10px;
+      }
+    }
+    @media (max-width: 680px) {
+      .grid,
+      .hero .wrap {
+        grid-template-columns: 1fr;
+      }
+      .copy {
+        padding: 42px 0 0;
+      }
+      .copy p {
+        font-size: 17px;
+      }
+      .art {
+        width: 100%;
+        max-width: 400px;
+        margin: auto;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 11vw, 60px);
+      }
+      .head a {
+        font-size: 14px;
+      }
+      .head h2 {
+        font-size: 26px;
+      }
+      .section {
+        padding: 32px 0;
+      }
+      .logo {
+        font-size: 21px;
+      }
+      header .btn {
+        padding: 9px;
+        font-size: 14px;
+      }
+      header .row {
+        height: 72px;
+      }
+      .actions input {
+        flex: auto;
+        width: 100%;
+      }
+      .actions {
+        gap: 8px;
+      }
+      .actions select {
+        padding: 10px;
+      }
+      .copy .btn {
+        font-size: 14px;
+      }
+      .row {
+        gap: 8px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+
+    body {
+      background: #fff;
+      color: #102447;
+    }
+    header,
+    footer {
+      border-color: #d9e1eb;
+    }
+    nav a,
+    footer,
+    p,
+    .copy p,
+    .inside p {
+      color: #455872;
+    }
+    nav a[aria-current],
+    a:hover,
+    small,
+    .logo span,
+    .link,
+    summary:hover {
+      color: #134bd2;
+    }
+    button,
+    select,
+    input,
+    .btn,
+    .card,
+    .panel,
+    details,
+    nav.open {
+      background: white;
+      border-color: #cbd6e6;
+      border-radius: 10px;
+    }
+    .primary,
+    .primary:hover {
+      color: white;
+      background: #164bdb;
+      box-shadow: none;
+    }
+    .primary:hover {
+      background: #1039b3;
+    }
+    button:hover,
+    .btn:hover,
+    .card:hover {
+      border-color: #134bd2;
+      color: #134bd2;
+    }
+    .hero {
+      background:
+        linear-gradient(90deg, #eff5ff 36%, transparent),
+        linear-gradient(#1c5cc612 1px, transparent 1px),
+        linear-gradient(90deg, #1c5cc612 1px, transparent 1px), #eff5ff;
+      background-size:
+        auto,
+        28px 28px,
+        28px 28px,
+        auto;
+      border-color: #d9e5f6;
+    }
+    .hero .wrap {
+      grid-template-columns: 52% 48%;
+      padding: 48px 0;
+    }
+    .copy {
+      padding: 24px 16px 24px 0;
+    }
+    em {
+      font-style: normal;
+      background: linear-gradient(
+        transparent 76%,
+        #ffda55 76%,
+        #ffda55 93%,
+        transparent 93%
+      );
+    }
+    .paper {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #bccce4;
+      padding: 26px;
+      box-shadow:
+        8px 9px 0 #c5d9fa,
+        0 20px 44px #21447016;
+      transform: rotate(1deg);
+      margin: 0 12px;
+    }
+    .paper .row {
+      background: #edf1f7;
+      border-bottom: 2px dashed #a2adbd;
+      font-weight: 600;
+    }
+    .paper strong {
+      background: #102447;
+      color: white;
+      padding: 5px 14px;
+    }
+    .paper p {
+      font: 21px/1.45 Georgia;
+      color: #102447;
+      margin: 20px 0;
+    }
+    .paper button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      margin: 8px 0;
+      font: 18px Georgia;
+    }
+    .paper b {
+      border: 1px solid currentColor;
+      border-radius: 100%;
+      width: 26px;
+      line-height: 24px;
+      font: 600 14px/24px Arial;
+    }
+    #feedback {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #425878;
+    }
+    .cover {
+      background-image:
+        linear-gradient(#12345610 1px, transparent 1px),
+        linear-gradient(90deg, #12345610 1px, transparent 1px) !important;
+      background-size: 18px 18px !important;
+    }
+    .good,
+    .good:disabled {
+      background: #d5f7e9;
+      color: #095c48;
+      border-color: #14806a;
+    }
+    .bad,
+    .bad:disabled {
+      background: #ffe4e9;
+      color: #97153e;
+      border-color: #b42351;
+    }
+    progress {
+      accent-color: #164bdb;
+    }
+    @media (max-width: 680px) {
+      .hero .wrap {
+        grid-template-columns: 1fr;
+        padding: 12px 0 38px;
+      }
+      .paper {
+        padding: 15px;
+        margin: 10px 5px 0 0;
+        transform: none;
+      }
+      .paper p {
+        font-size: 18px;
+      }
+      .copy {
+        padding-right: 0;
+      }
+      .copy .btn {
+        padding: 11px 9px;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap row">
+      <a class="logo" href="#home"
+        ><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#174bdf" />
+          <path
+            d="M8 20l8 8L32 11"
+            fill="none"
+            stroke="white"
+            stroke-width="5"
+          />
+          <circle cx="30" cy="29" r="4" fill="#ffda52" /></svg
+        >SAT<span>LAB</span></a
+      >
+      <nav id="nav">
+        <a href="#home">Home</a><a href="#self">Self-Paced</a
+        ><a href="#live">Live Courses</a><a href="#practice">Question Bank</a
+        ><a href="#help">Help</a>
+      </nav>
+      <div class="row">
+        <a class="btn" href="#account">My Account</a
+        ><button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Menu"
+        >
+          â˜°
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer>
+    <strong>SATLAB Â· QuizBank</strong> Design preview
+    <a href="#courses">Course Center</a><a href="#help">Study Guide & FAQ</a
+    ><a href="#contact">Contact</a
+    ><a href="https://www.satlab.us/">Sign in on SATLAB â†—</a>
+  </footer>
+  <script>
+    const courses = [
+      [
+        "DSAT Past Exams",
+        "3 exams",
+        "Prepare for the Digital SAT with full-length practice exams. Get familiar with the timing, question formats and testing environment as you track your progress.",
+      ],
+      [
+        "SSAT Upper Practice",
+        "78 questions",
+        "Study verbal and quantitative skills with videos and focused section drills. Intermediate level.",
+      ],
+      [
+        "SSAT Upper Level",
+        "5 exams",
+        "Prepare for the Upper Level SSAT with fixed or flexible mock exams, homework and scoring.",
+      ],
+      ...[3, 4, 5, 6].map((g) => [
+        "State Test - Grade " + g,
+        "4 exams",
+        "Grade " + g + " state test preparation with per-question practice.",
+      ]),
+    ];
+    const sat = [
+      [
+        "Math Â· Algebra",
+        "If 4(x âˆ’ 3) = 2x + 10, what is the value of x?",
+        ["5", "8", "11", "14"],
+        2,
+        "Expand to get 4x âˆ’ 12 = 2x + 10. Subtract 2x and add 12 to get 2x = 22. Divide by 2.",
+      ],
+      [
+        "Reading and Writing Â· Transitions",
+        "The team expected the coating to repel water. ___, droplets spread across the entire surface. Which transition fits best?",
+        ["Instead", "Similarly", "For example", "Therefore"],
+        0,
+        "The droplets spread, which contradicts the prediction. â€œInsteadâ€ signals that contrast.",
+      ],
+      [
+        "Math Â· Functions",
+        "A line passes through (2, 7) and (5, 16). What is its y-intercept?",
+        ["âˆ’1", "1", "3", "7"],
+        1,
+        "The slope is (16 âˆ’ 7) Ã· (5 âˆ’ 2) = 3. Substitute (2, 7) into y = 3x + b to find b = 1.",
+      ],
+      [
+        "Reading and Writing Â· Grammar",
+        "Each of the telescopeâ€™s mirrors ___ light toward a sensor. Which choice completes the sentence?",
+        ["direct", "have directed", "are directing", "directs"],
+        3,
+        "The singular subject â€œEachâ€ takes the singular verb â€œdirects.â€",
+      ],
+    ];
+    const sets = [
+      sat,
+      [
+        [
+          "Verbal",
+          "Which word is closest in meaning to meticulous?",
+          ["Hasty", "Thorough", "Quiet", "Flexible"],
+          1,
+          "A meticulous person pays close attention to details.",
+        ],
+        [
+          "Quantitative",
+          "What is 15% of 80?",
+          [8, 10, 12, 16],
+          2,
+          "Multiply 80 by 0.15 to get 12.",
+        ],
+      ],
+      [
+        [
+          "Verbal",
+          "Compass is to direction as thermometer is to â€¦",
+          ["temperature", "length", "speed", "mass"],
+          0,
+          "Both pairs connect an instrument to what it measures.",
+        ],
+        [
+          "Quantitative",
+          "A square has an area of 81 cmÂ². What is its perimeter?",
+          ["9 cm", "18 cm", "27 cm", "36 cm"],
+          3,
+          "Each side measures 9 cm. Four sides total 36 cm.",
+        ],
+      ],
+      ...[3, 4, 5, 6].map((g) => [
+        [
+          "Math",
+          "A class fills " +
+            (g + 2) +
+            " boxes with " +
+            g +
+            " books each. How many books are there?",
+          [g + g + 2, g * g, g * (g + 2), g * (g + 3)],
+          2,
+          "Multiply the number of boxes by the books in each box.",
+        ],
+        [
+          "Math",
+          "How many minutes are in " + g + " hours?",
+          [g * 60, g * 30, g * 100, g + 60],
+          0,
+          "Each hour has 60 minutes. Multiply by " + g + ".",
+        ],
+      ]),
+    ];
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.satlabPreview || "{}");
+    } catch {}
+    const persist = () => {
+      try {
+        localStorage.satlabPreview = JSON.stringify(saved);
+      } catch {}
+    };
+    const link = (to, label, cl = "btn primary") =>
+      '<a class="' + cl + '" href="#' + to + '">' + label + "</a>";
+    const mode = (i) => (i === 1 ? "Self-paced" : "Live");
+    function art(i) {
+      const bg = [
+        "#b8dafa",
+        "#c8ecd8",
+        "#ffe59b",
+        "#e4d5ff",
+        "#ffd0c0",
+        "#c8ecd8",
+        "#b8dafa",
+      ][i];
+      const drawings = [
+        '<path d="M70 91H240M144 1V145" stroke-width="2"/><path d="M84 6Q144 220 211 6" stroke="#154ee3" stroke-width="5"/><circle cx="112" cy="84" r="6" fill="#ffdc4a"/><circle cx="182" cy="80" r="6" fill="#ffdc4a"/>',
+        '<g transform="rotate(9 153 75)"><rect x="93" y="12" width="117" height="137" rx="6" fill="#fff"/><path d="M110 42H166M110 62H191M110 79H191M110 96H191M110 113H154" stroke-width="4"/><path d="M106 79h72" stroke="#ffcf21" stroke-opacity=".67" stroke-width="14"/><path d="M170 109l9 9 29-33" stroke="#1553da" stroke-width="6"/></g>',
+        '<path d="M66 115L193 21V115Z" fill="#fff9df"/><path d="M173 115V95H193M95 94Q104 99 104 115"/><path d="M65 115L193 21" stroke="#174bdf" stroke-width="5"/><text x="131" y="58" font-size="23" stroke="none" fill="#12285a" font-style="italic">x</text>',
+      ];
+      return (
+        '<div class="cover" style="--bg:' +
+        bg +
+        '"><svg viewBox="0 0 260 145" aria-hidden="true"><g stroke="#132c57" stroke-width="3" fill="none">' +
+        drawings[i % 3] +
+        "</g></svg><b>" +
+        mode(i) +
+        "</b></div>"
+      );
+    }
+    function card(i) {
+      let c = courses[i];
+      return link(
+        "course/" + i,
+        art(i) +
+          '<div class="inside"><span>â†—</span><h3>' +
+          c[0] +
+          "</h3><p>" +
+          c[1] +
+          " Â· " +
+          ["Digital SAT", "SSAT", "SSAT", "Per question"][Math.min(i, 3)] +
+          "</p></div>",
+        "card",
+      );
+    }
+    const grid = (ids) =>
+      '<div class="grid">' + ids.map(card).join("") + "</div>";
+    function preview() {
+      return (
+        '<div class="paper"><div class="row"><strong>1</strong> Digital SAT &nbsp; / &nbsp; Math</div><p>If 4(x âˆ’ 3) = 2x + 10, what is the value of <i>x</i>?</p>' +
+        sat[0][2]
+          .map(
+            (o, k) =>
+              '<button onclick="checkSample(' +
+              k +
+              ')"><b>' +
+              "ABCD"[k] +
+              "</b>" +
+              o +
+              "</button>",
+          )
+          .join("") +
+        '<div id="feedback" role="status">Select an answer to check your work.</div></div>'
+      );
+    }
+    function checkSample(k) {
+      document.querySelectorAll(".paper button").forEach((el, j) => {
+        el.className = j === 2 ? "good" : j === k ? "bad" : "";
+        el.setAttribute("aria-pressed", j === k);
+      });
+      document.getElementById("feedback").textContent =
+        (k === 2 ? "Correct! " : "The answer is C. ") + sat[0][4];
+    }
+    const home = () =>
+      '<div class="hero"><div class="wrap"><div class="copy"><h1>Digital SAT<br><em>practice</em> lab</h1><p>Work through Math and Reading and Writing questions, review your mistakes, and track your progress.</p><div class="row">' +
+      link("quiz/0", "Try SAT practice â†’") +
+      link("courses", "Explore courses", "btn") +
+      "</div></div>" +
+      preview() +
+      '</div></div><div class="wrap section"><div class="head"><h2>Featured courses</h2>' +
+      link("courses", "View all 7 â†’", "link") +
+      "</div>" +
+      grid([0, 1, 2]) +
+      '<div class="panel"><h3>Preparing for a state test?</h3><p>Choose your grade to see the exam course and try a sample.</p><div class="row">' +
+      [3, 4, 5, 6]
+        .map((i) => link("course/" + i, "Grade " + i, "btn"))
+        .join("") +
+      "</div></div></div>";
+    const answers = (i) => saved[i] || [];
+    const score = (i) =>
+      answers(i).filter((a, j) => a === sets[i][j][3]).length;
+    function start(i) {
+      let n = answers(i).length;
+      return link(
+        "quiz/" + i,
+        n === sets[i].length
+          ? "Review results â†’"
+          : n
+            ? "Continue practice â†’"
+            : "Start sample â†’",
+      );
+    }
+    function quiz(i, j) {
+      let qs = sets[i],
+        a = answers(i),
+        n = a.length;
+      if (j === undefined || j > n || !Number.isInteger(j) || j < 0) j = n;
+      if (j === qs.length)
+        return (
+          "<small>Sample complete</small><h2>" +
+          score(i) +
+          " of " +
+          n +
+          " correct</h2><p>Review each answer or try the set again.</p>" +
+          qs
+            .map(
+              (q, k) =>
+                "<details><summary>" +
+                (q[3] === a[k] ? "âœ“ Correct" : "Review") +
+                " Â· " +
+                q[0] +
+                "</summary><p>" +
+                q[1] +
+                "</p>Your answer â€” " +
+                q[2][a[k]] +
+                "<br>Correct answer â€” " +
+                q[2][q[3]] +
+                "<p>" +
+                q[4] +
+                "</p></details>",
+            )
+            .join("") +
+          '<div class="row"><button onclick="delete saved[' +
+          i +
+          "];persist();location.hash='quiz/" +
+          i +
+          "/0';render()\">Try again</button>" +
+          link("account", "My progress") +
+          "</div>"
+        );
+      let [topic, q, opts, right, why] = qs[j],
+        done = j < n;
+      return (
+        '<div class="head"><small>' +
+        topic +
+        "</small>" +
+        link("account", "Exit", "link") +
+        "</div>Sample question " +
+        (j + 1) +
+        " of " +
+        qs.length +
+        '<progress value="' +
+        (j + (done ? 1 : 0)) +
+        '" max="' +
+        qs.length +
+        '"></progress><h3 style="margin:22px 0;line-height:1.35">' +
+        q +
+        "</h3>" +
+        opts
+          .map(
+            (o, k) =>
+              '<button class="option ' +
+              (done ? (k === right ? "good" : k === a[j] ? "bad" : "") : "") +
+              '" ' +
+              (done ? "disabled" : 'onclick="answer(' + i + "," + k + ')"') +
+              ">" +
+              "ABCD"[k] +
+              " &nbsp; " +
+              o +
+              (done && k === a[j] ? " Â· Your choice" : "") +
+              "</button>",
+          )
+          .join("") +
+        (done
+          ? '<div role="status"><h3>' +
+            (right === a[j]
+              ? "Correct!"
+              : "Correct answer Â· " + "ABCD"[right]) +
+            "</h3><p>" +
+            why +
+            "</p></div>" +
+            link(
+              "quiz/" + i + "/" + (j + 1),
+              j + 1 === qs.length ? "See results â†’" : "Next question â†’",
+            )
+          : "")
+      );
+    }
+    function answer(i, k) {
+      let j = answers(i).length;
+      saved[i] = [...answers(i), k];
+      persist();
+      history.replaceState(null, "", "#quiz/" + i + "/" + j);
+      render();
+    }
+    function filterList() {
+      let ids = courses
+        .map((_, i) => i)
+        .filter(
+          (i) =>
+            (!format.value || mode(i) === format.value) &&
+            [
+              courses[i][0],
+              i === 0 ? "Digital SAT" : i > 2 ? "Per question" : "SSAT",
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(searchBox.value.toLowerCase().trim()),
+        );
+      if (sortBy.value)
+        ids.sort((a, b) => courses[a][0].localeCompare(courses[b][0]));
+      results.innerHTML = ids.length
+        ? "<p>" +
+          ids.length +
+          " course" +
+          (ids.length === 1 ? "" : "s") +
+          "</p>" +
+          grid(ids)
+        : "<p>No matching courses. Try another grade or exam.</p><button onclick=\"searchBox.value=format.value='';filterList()\">Clear filters</button>";
+    }
+    const help = [
+      [
+        "Quick start",
+        "Choose a course and start its sample. Select an answer to see the solution. Use My Account to resume or review.",
+      ],
+      [
+        "Browse courses",
+        "Search by exam name or grade and filter by Live or Self-paced. Open a course for the full catalog count and sample topics.",
+      ],
+      [
+        "Exam system",
+        "Live courses include mock exams and scoring. For full exams and homework, sign in on the original SATLAB site.",
+      ],
+      [
+        "Personal center",
+        "Preview answers are saved in this browser only. The preview does not access your student account.",
+      ],
+      [
+        "Study tools",
+        "Review missed questions after finishing a set. Write down the step you missed, then try again.",
+      ],
+      [
+        "How do I reset my password?",
+        "Choose Sign In on SATLAB, then Forgot Password to request a reset link.",
+      ],
+      [
+        "How do I get course access?",
+        "Contact the Flushing office during business hours to request access.",
+      ],
+    ];
+    function render() {
+      let [page, id, num] = location.hash.slice(1).split("/"),
+        i = Number(id),
+        c = courses[i],
+        body = "",
+        catalog = ["self", "courses", "live"].includes(page);
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+      for (let a of nav.children)
+        a.toggleAttribute("aria-current", a.hash === "#" + (page || "home"));
+      if (catalog)
+        body =
+          '<h2>Browse courses</h2><p>Find a live exam course or practice at your own pace.</p><div class="actions"><input id="searchBox" type="search" aria-label="Search courses" placeholder="Search by test or gradeâ€¦" oninput="filterList()"><select id="format" aria-label="Course format" onchange="filterList()"><option value="">All formats</option><option>Live</option><option>Self-paced</option></select><select id="sortBy" aria-label="Sort courses" onchange="filterList()"><option value="">Featured first</option><option>Name Aâ€“Z</option></select></div><div id="results" aria-live="polite"></div>';
+      else if (page === "course" && c)
+        body =
+          link("courses", "â† All courses", "link") +
+          '<div class="panel">' +
+          art(i) +
+          "<p>" +
+          mode(i) +
+          " Â· " +
+          c[1] +
+          " in full course</p><h2>" +
+          c[0] +
+          "</h2><p>" +
+          c[2] +
+          "</p><h3>Practice preview</h3><p>" +
+          sets[i].length +
+          " original sample questions Â· " +
+          [...new Set(sets[i].map((q) => q[0].split(" Â· ")[0]))].join(" and ") +
+          '</p><div class="row">' +
+          start(i) +
+          '<a class="btn" href="https://www.satlab.us/' +
+          (i === 0
+            ? 'live-course?id=51">SATLAB exams â†—</a>'
+            : (i === 1 ? "courses" : "live-courses") + '">Full catalog â†—</a>') +
+          "</div></div>";
+      else if (page === "quiz" && c)
+        body = '<div class="panel">' + quiz(i, Number(num)) + "</div>";
+      else if (page === "practice" || page === "account") {
+        let account = page === "account";
+        body =
+          "<h2>" +
+          (account ? "My Account" : "Question Bank") +
+          "</h2><p>" +
+          (account
+            ? 'Your practice progress on this browser. <a class="link" href="https://www.satlab.us/">Sign in on SATLAB â†—</a>'
+            : "Try an original sample set with instant explanations.") +
+          "</p>" +
+          courses
+            .map((c, i) =>
+              account && !answers(i).length
+                ? ""
+                : '<div class="panel"><h3>' +
+                  c[0] +
+                  "</h3><p>" +
+                  answers(i).length +
+                  " of " +
+                  sets[i].length +
+                  " answered Â· " +
+                  score(i) +
+                  " correct</p>" +
+                  start(i) +
+                  "</div>",
+            )
+            .join("") +
+          (account && !Object.keys(saved).length
+            ? '<div class="panel"><h3>No practice yet</h3><p>Try four Digital SAT questions to start tracking your progress.</p>' +
+              start(0) +
+              "</div>"
+            : "") +
+          link("courses", "Explore courses â†’", "link");
+      } else if (page === "help")
+        body =
+          "<h2>Help Center</h2><p>Study guide and frequently asked questions</p>" +
+          help
+            .map(
+              ([t, p]) =>
+                "<details><summary>" +
+                t +
+                "</summary><p>" +
+                p +
+                "</p></details>",
+            )
+            .join("") +
+          link("contact", "Contact support â†’", "link");
+      else if (page === "contact")
+        body =
+          '<h2>Get in touch</h2><div class="panel"><h3>Flushing office</h3><p>144-25 Sanford Ave, Flushing, NY 11355<br>Mondayâ€“Friday, 9 amâ€“6 pm<br>Closed weekends</p><div class="row"><a class="btn primary" href="tel:+17183133888">+1 (718) 313-3888</a><a class="btn" href="https://www.satlab.us/aboutUs">Open contact form â†—</a></div></div>';
+      app.innerHTML = body
+        ? '<div class="wrap section ' +
+          (catalog ? "" : "narrow") +
+          '">' +
+          body +
+          "</div>"
+        : home();
+      if (catalog) {
+        format.value =
+          page === "live" ? "Live" : page === "self" ? "Self-paced" : "";
+        filterList();
+      }
+      app.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+    menu.onclick = () =>
+      menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+    nav.onclick = () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    };
+    window.onhashchange = render;
+    render();
+  </script>
+</html>
