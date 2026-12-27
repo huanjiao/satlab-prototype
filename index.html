@@ -3,9 +3,11 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="robots" content="noindex" /><title>SATLAB · QuizBank</title>
+  /><meta name="robots" content="noindex" /><title>
+    SATLAB · Student practice
+  </title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap");
     * {
       box-sizing: border-box;
     }
@@ -820,7 +822,750 @@
         font-size: 21px;
       }
     }
-  </style>
+    :root {
+      --ink: #19192b;
+      --pop: #473bde;
+      --paper: #fffcf6;
+      --line: #dededb;
+      --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
+    }
+    body {
+      font-family: "DM Sans", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .wrap {
+      width: min(1240px, 91%);
+    }
+    header {
+      background: var(--paper);
+      border-color: var(--line);
+    }
+    header .row {
+      height: auto;
+      min-height: 76px;
+    }
+    header .row .row {
+      min-height: 0;
+    }
+    .logo {
+      font-size: 27px;
+      letter-spacing: -1.5px;
+      font-weight: 900;
+    }
+    .logo span {
+      color: var(--ink);
+    }
+    nav a {
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 700;
+      position: relative;
+    }
+    nav a:after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s var(--ease);
+    }
+    nav a:hover:after,
+    nav a[aria-current]:after {
+      transform: scaleX(1);
+    }
+    nav a[aria-current] {
+      color: var(--ink);
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 14px;
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #ffd5c9;
+      width: 42px;
+      height: 42px;
+    }
+    button,
+    .btn,
+    input,
+    select {
+      border-radius: 13px;
+      min-height: 44px;
+      transition:
+        background-color 0.2s,
+        color 0.2s,
+        transform 0.3s var(--ease),
+        box-shadow 0.3s var(--ease);
+    }
+    button:active,
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .primary {
+      background: var(--pop);
+    }
+    .primary:hover {
+      background: #3225c2;
+      color: white;
+      box-shadow: 0 5px 14px #473bde33;
+    }
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+    p {
+      color: #55596a;
+    }
+    .student {
+      padding: 28px 0 70px;
+    }
+    .greet,
+    .qtop,
+    .deadline,
+    .meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .greet {
+      margin-bottom: 20px;
+    }
+    .greet h2 {
+      font-size: clamp(26px, 3vw, 40px);
+      overflow-wrap: anywhere;
+    }
+    .track {
+      padding: 9px 14px;
+      border-radius: 24px;
+      background: transparent;
+      border-color: #acaab2;
+      font-weight: 700;
+    }
+    .mission {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 51% 49%;
+      background: linear-gradient(125deg, #c1e5ff, #e4f5ff 52%, #b9dfff);
+      border-radius: 28px;
+      padding: 34px 4%;
+      overflow: hidden;
+      min-height: 458px;
+    }
+    .intro {
+      align-self: start;
+      padding-top: 7px;
+    }
+    .intro h1 {
+      font-size: clamp(39px, 4.7vw, 69px);
+      line-height: 1.01;
+      letter-spacing: -0.056em;
+      max-width: 14ch;
+    }
+    .intro p {
+      color: #203851;
+      font-weight: 600;
+      margin: 16px 0;
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 750;
+      margin-bottom: 14px;
+    }
+    .kicker span {
+      display: grid;
+      place-items: center;
+      background: #ffe069;
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+    .land {
+      position: absolute;
+      bottom: -1px;
+      left: -1%;
+      width: 84%;
+      height: 54%;
+      z-index: -1;
+      transform-origin: bottom;
+    }
+    .sheet {
+      background: white;
+      border-radius: 22px;
+      padding: clamp(22px, 2.4vw, 36px);
+      box-shadow: 0 12px 35px #27407722;
+      min-width: 0;
+      outline: none;
+    }
+    .qtop {
+      font-size: 15px;
+      color: #585a72;
+    }
+    .qtop strong {
+      color: #4535bf;
+    }
+    .segments,
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 14px 0 24px;
+    }
+    .segments i {
+      height: 5px;
+      border-radius: 10px;
+      background: #ecebf4;
+    }
+    .segments .on {
+      background: #6457f6;
+      transform-origin: left;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+    legend {
+      font-size: clamp(20px, 1.65vw, 25px);
+      letter-spacing: -0.025em;
+      font-weight: 650;
+      line-height: 1.34;
+      padding: 0;
+    }
+    .choices {
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin: 21px 0;
+    }
+    .choices label {
+      position: relative;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      border: 1.5px solid #d4d5e2;
+      border-radius: 13px;
+      padding: 11px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background 0.18s,
+        border-color 0.18s;
+    }
+    .choices input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      inset: 0;
+      cursor: pointer;
+      margin: 0;
+    }
+    .choices label:focus-within {
+      outline: 3px solid #075dc0;
+      outline-offset: 2px;
+    }
+    .choices b {
+      font-size: 13px;
+      border-radius: 50%;
+      background: #f0f1f7;
+      color: #434660;
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+    .choices label:has(:checked:not(:disabled)),
+    .choices label:has(:enabled):hover {
+      background: #f2f1ff;
+      border-color: var(--pop);
+    }
+    .choices label:has(:checked) b {
+      background: var(--pop);
+      color: white;
+    }
+    .choices label.good {
+      border-color: #229b75;
+    }
+    .choices label.bad {
+      border-color: #d6505a;
+    }
+    .sheet .primary {
+      width: 100%;
+      min-height: 50px;
+    }
+    .sheet button:disabled {
+      background: #e7e8f4;
+      color: #545674;
+      box-shadow: none;
+    }
+    .sheet [role="status"] {
+      padding-bottom: 18px;
+    }
+    .sheet [role="status"] strong {
+      display: block;
+    }
+    .medal {
+      color: #ed9014;
+      font-size: 34px;
+    }
+    .sheet details {
+      padding: 10px;
+    }
+    .below {
+      display: grid;
+      grid-template-columns: 1.42fr 1fr;
+      gap: 5%;
+      margin-top: 40px;
+    }
+    .head {
+      margin-bottom: 18px;
+    }
+    .head h3 {
+      font-size: 28px;
+    }
+    .head a,
+    .deadline a {
+      font-size: 15px;
+    }
+    .task {
+      display: flex;
+      gap: 17px;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .task i {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 17px;
+      color: #292279;
+      background: #dcd7fc;
+    }
+    .t1 i {
+      background: #ffddbc;
+      color: #a03511;
+    }
+    .t2 i {
+      background: #abebda;
+      color: #00604a;
+    }
+    .t3 i {
+      background: #ffd6dc;
+      color: #842041;
+    }
+    .task small {
+      display: block;
+      font:
+        400 15px/1.6 "DM Sans",
+        Arial;
+      color: #575b6c;
+      letter-spacing: 0;
+    }
+    .task b {
+      margin-left: auto;
+      font-size: 24px;
+      transition: transform 0.35s var(--ease);
+    }
+    .task:hover b {
+      transform: translateX(5px);
+    }
+    .week {
+      background: white;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+    .week p {
+      font-size: 14px;
+      margin: 15px 0 0;
+    }
+    .week .head h3 {
+      font-size: 23px;
+    }
+    .meter {
+      justify-content: flex-start;
+      color: #575c74;
+      font-size: 14px;
+    }
+    .meter strong {
+      font-size: 21px;
+      color: var(--ink);
+    }
+    .week progress {
+      accent-color: var(--pop);
+      height: 13px;
+    }
+    .days {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      text-align: center;
+      color: #59586c;
+      margin-top: 12px;
+    }
+    .days b {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      background: #f4f4fa;
+      margin: auto auto 5px;
+    }
+    .days .played {
+      background: #a6ebd2;
+      color: #034536;
+    }
+    .deadline {
+      padding: 17px 5px;
+      font-weight: 600;
+    }
+    .narrow .week,
+    .narrow .path {
+      margin: 28px 0;
+    }
+    .prefs label,
+    .prefs input {
+      display: block;
+      width: 100%;
+      margin: 8px 0 20px;
+    }
+    .exam-mode header nav,
+    .exam-mode footer,
+    .exam-mode .profile,
+    .exam-mode #menu {
+      display: none;
+    }
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes depart {
+      to {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+    }
+    @keyframes rise {
+      from {
+        transform: translateY(12%) scale(1.04);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes drift {
+      from {
+        transform: translateX(-33px);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes grow {
+      from {
+        transform: scaleX(0.12);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .land {
+        animation: rise 1.05s var(--ease);
+      }
+      .land use[href="#cloud"] {
+        animation: drift 4s var(--ease);
+      }
+      .sheet,
+      .card,
+      .sheet [role="status"],
+      .medal {
+        animation: arrive 0.48s var(--ease) both;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.06s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.12s;
+      }
+      .segments .on {
+        animation: grow 0.45s var(--ease);
+      }
+      .refresh .land,
+      .refresh .land use {
+        animation: none;
+      }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+      }
+      #app {
+        view-transition-name: page;
+      }
+      ::view-transition-old(page) {
+        animation: depart 0.16s ease both;
+      }
+      ::view-transition-new(page) {
+        animation: arrive 0.38s 0.08s var(--ease) both;
+      }
+    }
+    @media (max-width: 1000px) {
+      nav {
+        gap: 16px;
+      }
+      .mission {
+        grid-template-columns: 46% 54%;
+        padding: 25px 3%;
+      }
+      .intro h1 {
+        font-size: 4.5vw;
+      }
+      .intro p {
+        font-size: 14px;
+      }
+      .below {
+        gap: 3%;
+        grid-template-columns: 1.2fr 1fr;
+      }
+      .week {
+        padding: 20px;
+      }
+      .land {
+        width: 95%;
+      }
+    }
+    @media (max-width: 760px) {
+      .student {
+        padding-top: 19px;
+      }
+      .greet h2 {
+        font-size: 23px;
+      }
+      .greet select {
+        max-width: 45%;
+        font-size: 14px;
+      }
+      .mission {
+        grid-template-columns: 1fr;
+        padding: 19px 14px 14px;
+        border-radius: 21px;
+        align-items: start;
+      }
+      .intro {
+        padding: 0 5px;
+        min-height: 200px;
+      }
+      .intro h1 {
+        font-size: clamp(30px, 7vw, 40px);
+        max-width: 83%;
+      }
+      .intro p {
+        margin: 9px 0;
+        font-size: 13px;
+      }
+      .kicker {
+        font-size: 14px;
+        margin-bottom: 9px;
+      }
+      .land {
+        top: 118px;
+        height: 132px;
+        width: 105%;
+      }
+      .sheet {
+        padding: 18px;
+        border-radius: 17px;
+      }
+      .choices {
+        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .choices label {
+        gap: 6px;
+        padding: 9px 6px;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      .choices b {
+        width: 22px;
+        height: 22px;
+      }
+      .choices:has(.long) {
+        grid-template-columns: 1fr;
+      }
+      .qtop {
+        font-size: 13px;
+      }
+      .below {
+        display: block;
+        margin-top: 28px;
+      }
+      .week {
+        margin-top: 22px;
+      }
+      .task {
+        font-size: 17px;
+      }
+      .head h3 {
+        font-size: 24px;
+      }
+      .days b {
+        width: 28px;
+        height: 28px;
+      }
+      .profile {
+        gap: 7px;
+        font-size: 13px;
+      }
+      .avatar {
+        height: 36px;
+        width: 36px;
+      }
+      header .row {
+        min-height: 68px;
+      }
+      .logo {
+        font-size: 22px;
+      }
+      nav.open {
+        top: 67px;
+      }
+      .segments {
+        margin: 12px 0 16px;
+      }
+      .sheet legend {
+        font-size: 18px;
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      .head {
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 400px) {
+      .profile .xp {
+        display: none;
+      }
+      .week {
+        padding: 15px;
+      }
+      .task small {
+        font-size: 14px;
+      }
+      .greet h2 {
+        font-size: 21px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .land {
+      width: 102%;
+      height: 52%;
+    }
+    .more {
+      margin-top: 38px;
+    }
+    .more > p {
+      max-width: 100%;
+      font-size: 14px;
+    }
+    .choices label {
+      min-height: 48px;
+    }
+    .sheet .primary:disabled {
+      border-color: transparent;
+    }
+    .student .head a {
+      padding: 10px 0;
+    }
+    .week .head {
+      margin-bottom: 10px;
+    }
+    .greet h2 {
+      font-size: clamp(23px, 2.4vw, 34px);
+    }
+    .mission:has(.sheet details[open]) .land {
+      max-height: 260px;
+    }
+    @media (max-width: 760px) {
+      .land {
+        width: 110%;
+        height: 110px;
+        top: 151px;
+      }
+      .intro {
+        min-height: 215px;
+      }
+      .greet h2 {
+        font-size: 22px;
+      }
+      .greet {
+        margin-bottom: 15px;
+      }
+      .student .head {
+        gap: 5px;
+      }
+      .student .head h3 {
+        font-size: 23px;
+      }
+      .student .head a {
+        font-size: 14px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .refresh .sheet {
+        animation: none;
+      }
+      .refresh .sheet form,
+      .refresh .sheet > h2 {
+        animation: arrive 0.28s var(--ease);
+      }
+      .task:hover i {
+        transform: rotate(-5deg);
+      }
+      .task i {
+        transition: transform 0.3s var(--ease);
+      }
+    }
+  .numbers{background:#24204b;color:white;padding:clamp(24px,4vw,50px);border-radius:24px;margin-top:40px}.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:28px 0}.figures b{display:block;font-size:clamp(30px,4vw,54px);letter-spacing:-.05em;color:#a4e5ff}.figures div:nth-child(2) b{color:#ffe49b}.figures div:nth-child(3) b{color:#87e8c1}.figures div:nth-child(4) b{color:#ffb6a3}.numbers p{margin:0;max-width:none;color:#d6d4eb;font-size:14px}.numbers a{color:white;text-decoration:underline}@media(max-width:650px){.figures{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.figures div,.more .grid{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}}</style>
   <header>
     <div class="wrap row">
       <a class="logo" href="#home"
@@ -836,12 +1581,25 @@
         >SAT<span>LAB</span></a
       >
       <nav id="nav">
-        <a href="#home">Home</a><a href="#self">Self-Paced</a
-        ><a href="#live">Live Courses</a><a href="#practice">Question Bank</a
-        ><a href="#help">Help</a>
+        <a href="#home">Home</a><a href="#courses">Learn</a
+        ><a href="#practice">Practice</a><a href="#exams">Mock exams</a
+        ><a href="#progress">My progress</a>
       </nav>
       <div class="row">
-        <a class="btn" href="#account">My Account</a
+        <a class="profile" href="#profile" aria-label="My profile"
+          ><span id="xp" class="xp"></span
+          ><span class="avatar"
+            ><svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" /></svg></span></a
         ><button
           id="menu"
           aria-expanded="false"
@@ -855,7 +1613,7 @@
   </header>
   <main id="app" tabindex="-1"></main>
   <footer>
-    <strong>SATLAB · QuizBank</strong> Design preview
+    <a href="#help">Help</a><strong>SATLAB · QuizBank</strong> Design preview
     <a href="#quiz/0">Try SAT practice</a><a href="#courses">Course Center</a
     ><a href="#guide">Study Guide & FAQ</a><a href="#contact">Contact</a
     ><a href="https://www.satlab.us/">Sign in on SATLAB ↗</a>
@@ -1008,51 +1766,319 @@
     function art(i) {
       return `<div class="cover" style="background:${colors[i]}!important"><svg viewBox="0 0 360 185" aria-hidden="true"><circle cx="189" cy="94" r="83" fill="#fff" opacity=".21"/><path d="M46 97l6 17 18 5-18 5-6 17-6-17-18-5 18-5zM290 18l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/><path d="M278 135l10 13 11-16 12 14 12-19" fill="none" stroke="#211f35" stroke-width="4"/><g transform="translate(184 95)">${sketch(i)}</g></svg><b>${mode(i)}</b></div>`;
     }
-    const home =
-      () => `<div class="wrap section browse"><div class="welcome" data-drawn><div><h1>Practice smart.<br>Learn fast.</h1><p>Choose your test or grade to find practice questions, live courses, and mock exams.</p><div class="row"><select aria-label="Test or grade" id="pick"><option value="0">Digital SAT</option><option value="ssat">SSAT Upper</option>${[3, 4, 5, 6].map((g) => '<option value="' + g + '">Grade ' + g + " state test</option>").join("")}</select><button class="primary" onclick="goStudy()">Find courses →</button></div></div>
-<svg viewBox="0 0 520 300" role="img" aria-label="A Digital SAT workbook, a pencil and a marked answer sheet" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle r="1.6" cx="3" cy="3" fill="#191635"/></pattern></defs>
-<path fill="#ffcc4e" d="M58 153Q92 25 280 33Q449 29 488 170T210 265Q21 280 58 153"/>
-<path fill="url(#dots)" d="M100 226Q9 119 229 114L484 176Q488 291 100 226"/>
-<g stroke="#1d1931" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<g transform="translate(84 46) rotate(-15 100 105)">
-<rect x="0" y="10" width="185" height="223" rx="10" fill="#292343"/><rect y="3" width="181" height="224" rx="9" fill="white"/><path d="M9 221h161" stroke-width="1.5"/>
-<rect width="183" height="214" rx="9" fill="#8667f8"/><path fill="#613de5" d="M13 1h14v212H13z" stroke-width="2"/>
-<path d="M42 24h74" stroke="#fff" stroke-width="4"/><text x="36" y="86" font-size="62" letter-spacing="-4" font-weight="900" fill="white" stroke="none">SAT</text>
-<path d="M42 104h119M42 119h63" stroke-width="3"/><path fill="#bdff95" d="M43 194l34-49 25 24 37-50 23 75Z"/><path d="M43 194h119" stroke-width="3"/></g>
-<g transform="translate(352 150) rotate(14)">
-<rect x="-76" y="-111" width="158" height="215" rx="8" fill="#191733"/><rect x="-81" y="-117" width="158" height="215" rx="8" fill="#fffdf5"/><path d="M-62-92h81M-62-78h38" stroke-width="6"/><path d="M-61-59H54" stroke-width="2"/>
-${Array.from({ length: 4 }, (_, j) => '<g transform="translate(-49 ' + (-32 + 31 * j) + ')"><path d="M-11 0h9"/>' + [0, 1, 2, 3].map((k) => '<circle cx="' + (18 + 26 * k) + '" r="8" stroke-width="2" fill="' + ([2, 0, 3, 1][j] === k ? "#28233f" : "none") + '"/>').join("") + "</g>").join("")}
-<path d="M20-96l14 14 26-35" stroke="#008b65" stroke-width="10" fill="none"/></g>
-<g transform="translate(286 194) rotate(57)"><path d="M-13-112h26V76L0 108-13 76Z" fill="#ff805a"/><path d="M-13 76h26L0 108Z" fill="#ffdfa0"/><path d="M-5 96H5L0 108Z"/><path d="M-13-93h26v13h-26z" fill="white"/><path d="M-5-71V66" stroke-width="3" stroke="#ffd394"/></g>
-<path d="M45 59L21 42M63 42L53 14M38 79L9 77M457 238l16 13 11-25 16 9" fill="none" stroke-width="6"/>
-<path d="M274 8l7 23 22 5-22 6-7 23-7-23-22-6 22-5Z" fill="#fff"/>
-</g></svg></div>
-<div class="head"><h2>Explore courses</h2>${link("courses", "Search & sort →", "link")}</div><div class="actions" id="filters">${["All courses", "Digital SAT", "SSAT", "State tests", "Live", "Self-paced"].map((v, j) => act(v, "choose(" + j + ")", j ? "" : "primary")).join("")}</div><div id="shelf" aria-live="polite">${grid([0, 1, 2, 3, 4, 5, 6])}</div><div class="panel"><h3>Ready to start learning?</h3><p>Choose a question set and check each answer as you go.</p>${link("practice", "Open Question Bank")}</div></div>`;
-    function goStudy() {
-      let v = document.querySelector("#pick").value;
-      if (v === "ssat") {
-        choose(2);
-        document.querySelector("#filters").scrollIntoView();
-        document.querySelector("#filters button:nth-child(3)").focus();
-      } else location.hash = "course/" + v;
-    }
-    function choose(j) {
-      document.querySelectorAll("#filters button").forEach((b, k) => {
-        b.className = k === j ? "primary" : "";
-        b.setAttribute("aria-pressed", k === j);
-      });
-      document.querySelector("#shelf").innerHTML = grid(
-        [
-          [0, 1, 2, 3, 4, 5, 6],
-          [0],
-          [1, 2],
-          [3, 4, 5, 6],
-          [0, 2, 3, 4, 5, 6],
-          [1],
-        ][j],
+    const tracks = [
+      "Digital SAT",
+      "SSAT Upper",
+      "SSAT Upper Level",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+    ];
+    const day = (n = 0) => {
+      let d = new Date();
+      d.setDate(d.getDate() + n);
+      return d.toLocaleDateString("sv-SE");
+    };
+    const dayOf = (t) => new Date(t).toLocaleDateString("sv-SE");
+    const track = () => db.track || 0;
+    const total = () => db.times?.length || 0;
+    const countOn = (d) =>
+      (db.times || []).filter((t) => dayOf(t) === d).length;
+    const streak = () => {
+      let n = 0,
+        offset = countOn(day()) ? 0 : 1;
+      while (countOn(day(-offset - n))) n++;
+      return n;
+    };
+    const xp = () => total() * 10;
+    function picker() {
+      return (
+        '<select class="track" aria-label="Choose your test or grade" onchange="db.track=+this.value;save();render()">' +
+        tracks
+          .map(
+            (s, i) =>
+              '<option value="' +
+              i +
+              '" ' +
+              (track() === i ? "selected" : "") +
+              ">" +
+              s +
+              "</option>",
+          )
+          .join("") +
+        "</select>"
       );
     }
+    function daily(i) {
+      const seed = Math.floor(Date.parse(day()) / 86400000);
+      let n = (seed % 8) + 3,
+        m = i >= 3 ? i : 3;
+      const bank = [
+        [
+          "Math · Algebra",
+          "If 3x + " + n + " = " + n * 4 + ", what is the value of x?",
+          [n + 3, n, n - 1, n * 3],
+          1,
+          "Subtract " +
+            n +
+            " from both sides to get 3x = " +
+            n * 3 +
+            ". Divide both sides by 3 to get x = " +
+            n +
+            ".",
+        ],
+        [
+          "Reading and Writing · Transitions",
+          "The park was small. ___, it provided a habitat for dozens of bird species. Which transition fits best?",
+          ["Similarly", "For example", "Nevertheless", "Therefore"],
+          2,
+          "“Nevertheless” connects the small size of the park with its surprisingly rich bird life.",
+        ],
+        [
+          "Math · Linear models",
+          "A bike rental costs $" +
+            n +
+            " plus $4 per hour. What is the total cost for 3 hours?",
+          ["$" + (n + 12), "$" + (n + 4), "$" + n * 3, "$" + (n + 16)],
+          0,
+          "Three hours cost 3 × $4 = $12. Add the one-time fee of $" + n + ".",
+        ],
+      ];
+      if (i > 0)
+        bank.splice(
+          0,
+          3,
+          [
+            "Math · Multiplication",
+            "Each of " +
+              m +
+              " teams has " +
+              n +
+              " players. How many players are there in all?",
+            [n + m, m * n + 1, m * n, m * n - m],
+            2,
+            "There are " +
+              m +
+              " groups of " +
+              n +
+              ". Multiply to get " +
+              m * n +
+              " players.",
+          ],
+          [
+            "Vocabulary",
+            "“Ava was eager to begin the race.” Which word is closest in meaning to eager?",
+            ["Excited", "Late", "Afraid", "Unable"],
+            0,
+            "Someone who is eager looks forward to doing something.",
+          ],
+          [
+            "Math · Patterns",
+            "Which number comes next? " +
+              [1, 2, 3, 4].map((j) => j * n).join(", ") +
+              ", …",
+            [n * 4 + 1, n * 5, n * 6, n * 4 - 1],
+            1,
+            "Add " + n + " each time. The next number is " + n * 5 + ".",
+          ],
+        );
+      return bank.map((q, j) => bank[(j + (seed % 3)) % 3]);
+    }
+    const dailyKey = () => day() + "/" + track();
+    const dailyState = () => db.daily?.[dailyKey()] || { a: [], j: 0 };
+    function checkDaily(el) {
+      let d = dailyState(),
+        choice = el.querySelector(":checked");
+      if (!choice || d.j !== d.a.length) return;
+      d.a.push(+choice.value);
+      (db.daily ??= {})[dailyKey()] = d;
+      (db.times ??= []).push(Date.now());
+      save();
+      refreshDaily();
+    }
+    function refreshDaily() {
+      let y = scrollY;
+      app.classList.add("refresh");
+      render();
+      scrollTo(0, y);
+      document.querySelector(".sheet").focus({ preventScroll: true });
+    }
+    function nextDaily() {
+      let d = dailyState();
+      d.j = d.a.length;
+      save();
+      refreshDaily();
+    }
+    function challenge() {
+      let i = track(),
+        qs = daily(i),
+        { a, j } = dailyState(),
+        q = qs[j],
+        chosen = a[j],
+        done = chosen != null;
+      if (!q) {
+        let right = a.filter((k, t) => qs[t][3] === k).length,
+          miss = qs.findIndex((q, k) => q[3] !== a[k]);
+        return (
+          '<div class="medal">★</div><h2>' +
+          right +
+          " of 3 correct</h2><p>You earned 30 XP. " +
+          (miss < 0
+            ? "Ready for a longer set?"
+            : "Review " +
+              qs[miss][0].toLowerCase() +
+              " before your next set.") +
+          "</p>" +
+          qs
+            .map(
+              (v, k) =>
+                "<details><summary>" +
+                (a[k] === v[3] ? "✓ " : "Review · ") +
+                v[0] +
+                "</summary><p>" +
+                v[1] +
+                "</p>Your answer: " +
+                v[2][a[k]] +
+                "<p>" +
+                v[4] +
+                "</p></details>",
+            )
+            .join("") +
+          link("course/" + i, "Continue to " + tracks[i] + " →")
+        );
+      }
+      return `<div class="qtop"><strong>${q[0]}</strong><span>${j + 1} / 3</span></div><div class="segments">${qs.map((_, k) => '<i class="' + (k <= j ? "on" : "") + '"></i>').join("")}</div><form onsubmit="event.preventDefault();checkDaily(this)"><fieldset><legend>${q[1]}</legend><div class="choices">${q[2].map((o, k) => `<label class="${String(o).length > 8 ? "long " : ""}${done ? (k === q[3] ? "good" : k === chosen ? "bad" : "") : ""}"><input type="radio" name="choice" value="${k}" ${done ? "disabled" : ""} ${chosen === k ? "checked" : ""} required onchange="this.form.querySelector('button').disabled=false"><b>${"ABCD"[k]}</b>${o}${done && k === q[3] ? " ✓" : done && chosen === k ? " ✕" : ""}</label>`).join("")}</div></fieldset>${done ? `<div role="status"><strong>${chosen === q[3] ? "Correct!" : "Answer " + "ABCD"[q[3]] + " is correct."} +10 XP</strong> ${q[4]}</div><button type="button" class="primary" onclick="nextDaily()">${j === 2 ? "See results" : "Next question"} →</button>` : '<button class="primary" disabled>Check answer</button>'}</form>`;
+    }
+    function week() {
+      let days = Array.from({ length: 7 }, (_, j) => day(j - 6)),
+        n = days.reduce((a, d) => a + countOn(d), 0),
+        g = db.goal || 10;
+      return `<section class="week"><div class="head"><h3>Weekly goal</h3>${link("plan", "Edit goal", "link")}</div><div class="meter"><strong>${n} / ${g}</strong> questions</div><progress max="${g}" value="${Math.min(g, n)}"></progress><div class="days">${days.map((d) => '<div><b class="' + (countOn(d) ? "played" : "") + '">' + (countOn(d) || "–") + "</b>" + new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short" }) + "</div>").join("")}</div><p>${n >= g ? "Goal reached!" : "Answer " + (g - n) + " more to reach your goal."} · Last 7 days</p></section>`;
+    }
+    function pathRow(to, title, desc, k) {
+      let symbols = [
+        "M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4z M12 7v14",
+        "M4 20l1-5L17 3l4 4-12 12z M14 6l4 4",
+        "M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6",
+        "M4 12a8 8 0 1 0 2-5L4 9M4 4v5h5M12 8v5l3 2",
+      ];
+      return link(
+        to,
+        `<i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="${symbols[k]}"/></svg></i><span>${title}<small>${desc}</small></span><b>→</b>`,
+        "task t" + k,
+      );
+    }
+    function pathList() {
+      let i = track(),
+        n = answers(i).length,
+        miss = Object.keys(db.wrong).length,
+        r = Object.values(db.sessions)[0],
+        d = dailyState(),
+        qs = daily(i),
+        weak = d.a.findIndex((a, k) => a !== qs[k][3]),
+        focus = weak < 0 ? "" : qs[weak][0].split(" · ")[0],
+        target = focus
+          ? sets[i].findIndex(
+              (q) =>
+                q[0].includes(focus) ||
+                q[0].includes(focus === "Math" ? "Quantitative" : "Verbal"),
+            )
+          : -1;
+      return (
+        '<section class="path"><div class="head"><h3>Up next</h3>' +
+        link("courses", "All courses →", "link") +
+        "</div>" +
+        (r
+          ? pathRow(r.kind + "/" + r.i, "Resume " + r.kind, courses[r.i][0], 2)
+          : "") +
+        (miss
+          ? pathRow(
+              "mistakes",
+              "Review missed questions",
+              miss + " saved for review",
+              3,
+            )
+          : "") +
+        (target >= 0
+          ? pathRow(
+              "retry/" + i + "/" + target,
+              "Work on " + focus,
+              "Based on today’s challenge",
+              1,
+            )
+          : "") +
+        pathRow(
+          "quiz/" + i,
+          (n === sets[i].length ? "Review" : n ? "Continue" : "Start") +
+            " " +
+            tracks[i] +
+            " practice",
+          n + " of " + sets[i].length + " questions answered",
+          1,
+        ) +
+        pathRow(
+          "course/" + i,
+          courses[i][0],
+          courses[i][1] +
+            " · " +
+            original[i][2].split(" · ")[2] +
+            " · " +
+            original[i][3].split(" · ")[0],
+          0,
+        ) +
+        (r
+          ? ""
+          : pathRow(
+              "exam/" + i,
+              "Try a mock exam",
+              "10 minutes · " + sets[i].length + " sample questions",
+              2,
+            )) +
+        "</section>"
+      );
+    }
+    function profile() {
+      return (
+        '<h2>My profile</h2><p>Saved in this browser only. Use a nickname and keep personal details private.</p><form class="panel prefs" onsubmit="event.preventDefault();db.nickname=this.nick.value.trim();db.date=this.examday.value;save();location.hash=\'home\'"><label>Nickname<input name="nick" autocomplete="off" maxlength="22" value="' +
+        esc(db.nickname) +
+        '"></label><label>Test date (optional)<input type="date" name="examday" value="' +
+        esc(db.date) +
+        '"></label><button class="primary">Save profile</button></form>' +
+        tabs() +
+        link("help", "Help Center", "link")
+      );
+    }
+    function studentHome() {
+      let d = dailyState(),
+        left = db.date
+          ? (Date.parse(db.date) - Date.parse(day())) / 86400000
+          : -1;
+      return `<div class="wrap student"><div class="greet"><h2>${db.nickname ? "Hi, " + esc(db.nickname) + "!" : total() ? "Welcome back!" : "Let’s practice!"}</h2>${picker()}</div><div class="mission"><div class="intro"><div class="kicker"><span>✦</span> Daily challenge · Sample</div><h1>${d.j === 3 ? "Challenge complete!" : d.a.length ? "Keep going." : "Ready for a<br>quick challenge?"}</h1><p>3 questions &nbsp; · &nbsp; 3 min &nbsp; · &nbsp; 30 XP</p></div>${landscape}<section class="sheet" tabindex="-1" aria-live="polite" aria-label="Daily practice">${challenge()}</section></div><div class="below">${pathList()}<div>${week()}<div class="deadline">${left >= 0 ? (left ? left + " days until your test" : "Test day is here!") : "Planning for test day?"} ${link("profile", left >= 0 ? "Edit date" : "Set a date", "link")}</div></div></div><section class="more"><div class="head"><h3>Featured courses</h3>${link("courses", "All 7 courses →", "link")}</div>${grid([0,2,3])}<p>Course details from <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a> · December 27, 2026. Practice here uses sample questions. Progress stays in this browser.</p></section><section class="numbers"><h3>Practice smart, learn fast.</h3><div class="figures"><div><b>500K+</b>Active users</div><div><b>1,000+</b>Courses</div><div><b>100K+</b>Questions</div><div><b>98%</b>Satisfaction</div></div><p>Figures reported by <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a>. The public catalog currently lists 1 self-paced course and 6 live courses.</p></section></div>`;
+    }
+    function stats() {
+      return (
+        "<h2>My progress</h2><p>" +
+        xp() +
+        " XP · " +
+        streak() +
+        " day streak · " +
+        total() +
+        " answers</p>" +
+        week() +
+        pathList() +
+        study("history")
+      );
+    }
+    const landscape = `<svg class="land" viewBox="0 0 1050 280" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hill" x2=".3" y2="1"><stop stop-color="#8fdacf"/><stop offset="1" stop-color="#42adaf"/></linearGradient><g id="fir"><path d="M0 0l-10 24h5l-10 21h30L5 24h5Z" fill="#246394"/><path d="M0 0v45h15L5 24h5Z" fill="#16477e"/></g><g id="cloud" fill="white"><path d="M0 20Q4 5 23 11C30-9 61-7 64 11Q81 4 90 20Z"/></g></defs>
+<circle cx="481" cy="110" r="54" fill="#fff6be"/><circle cx="481" cy="110" r="43" fill="#ffce58"/><use href="#cloud" x="38" y="80"/><use href="#cloud" x="587" y="41"/><use href="#cloud" x="262" y="111"/>
+<path fill="#a9bff9" d="M0 168L130 112 217 170 293 136 335 149 449 98 545 154 669 75 760 106L1050 120V280H0Z"/>
+<path fill="#697cdb" d="M230 210L450 51 510 117 538 98 667 204Z"/><path fill="#4559bb" d="M450 51L421 132 449 121 416 198 632 202 538 98 510 117Z"/><path fill="white" d="M450 51L384 99 423 89 428 106 451 83 485 90Z"/>
+<path stroke="#20396f" stroke-width="4" d="M450 52V3"/><path fill="#ff644c" d="M451 4Q470 11 498 3L488 16 499 25Q470 33 451 25Z"/>
+<path d="M0 121Q160 195 322 158T760 179L1050 105V280H0Z" fill="url(#hill)"/><path d="M0 202Q141 134 304 201T760 146V280H0Z" fill="#388ca3"/>
+<path d="M0 214Q258 268 424 178Q554 114 760 178L1050 118V280H0" fill="#75ceab"/><path d="M402 280Q265 248 452 213T506 160Q586 172 472 212T534 280Z" fill="#ffedbd"/>
+${[0, 24, 53, 89, 134, 164, 220, 245, 612, 633, 659, 702].map((x, j) => '<use href="#fir" transform="translate(' + x + " " + (165 + (j % 4) * 19) + ") scale(" + (2.4 - (j % 5) * 0.38) + ')"/>').join("")}
+<path d="M0 236Q150 193 330 280H0M526 280Q650 191 760 209L1050 168V280Z" fill="#244e88"/><path d="M311 68q8-4 14 4 4-10 15-10M350 41q6-2 11 4 4-7 11-7" fill="none" stroke="#324876" stroke-width="3"/></svg>`;
     function card(i) {
       let c = courses[i];
       return link(
@@ -1063,7 +2089,9 @@ ${Array.from({ length: 4 }, (_, j) => '<g transform="translate(-49 ' + (-32 + 31
           "</h3><p>" +
           c[1] +
           " · " +
-          ["Digital SAT", "SSAT", "SSAT", "State test"][Math.min(i, 3)] +
+          original[i][2].split(" · ")[2] +
+          " · " +
+          original[i][3].split(" · ")[0] +
           "</p></div>",
         "card",
       );
@@ -1186,7 +2214,13 @@ ${Array.from({ length: 4 }, (_, j) => '<g transform="translate(-49 ' + (-32 + 31
             (!format.value || mode(i) === format.value) &&
             [
               courses[i][0],
-              i === 0 ? "Digital SAT" : i > 2 ? "Per question" : "SSAT",
+              i === 0
+                ? "Digital SAT"
+                : i > 2
+                  ? "Per question State test"
+                  : "SSAT",
+              original[i][2],
+              original[i][3],
             ]
               .join(" ")
               .toLowerCase()
@@ -1658,7 +2692,9 @@ ${Array.from({ length: 4 }, (_, j) => '<g transform="translate(-49 ' + (-32 + 31
       nav.classList.remove("open");
       menu.setAttribute("aria-expanded", "false");
       for (let a of nav.children)
-        a.toggleAttribute("aria-current", a.hash === "#" + (page || "home"));
+        if (a.hash === "#" + (page || "home"))
+          a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
       if (catalog)
         body =
           '<h2>Browse courses</h2><p>Find a live exam course or practice at your own pace.</p><div class="actions"><input id="searchBox" type="search" aria-label="Search courses" placeholder="Search by test or grade…" oninput="filterList()"><select id="format" aria-label="Course format" onchange="filterList()"><option value="">All formats</option><option>Live</option><option>Self-paced</option></select><select id="sortBy" aria-label="Sort courses" onchange="filterList()"><option value="">Featured first</option><option>Name A–Z</option></select></div><div id="results" aria-live="polite"></div>';
@@ -1799,13 +2835,39 @@ ${Array.from({ length: 4 }, (_, j) => '<g transform="translate(-49 ' + (-32 + 31
           link("guide", "Full SATLAB guide & FAQ →") +
           "</div>" +
           body;
+      document.body.classList.toggle("exam-mode", page === "exam");
+      document.getElementById("xp").textContent = xp() + " XP";
+      if (page === "progress") body = stats();
+      if (page === "profile") body = profile();
+      if (page === "exams")
+        body =
+          "<h2>Mock exams</h2><p>Try a timed sample. You have 10 minutes to answer, flag, and review questions. Pause if you need a break.</p>" +
+          courses
+            .map((c, i) =>
+              pathRow(
+                "exam/" + i,
+                (db.sessions["exam" + i] ? "Resume · " : "") + c[0],
+                sets[i].length + " questions · 10 min",
+                2,
+              ),
+            )
+            .join("") +
+          link("history", "Test history", "link");
+      if (catalog)
+        body =
+          '<div class="actions">' +
+          link("self", "Self-paced", "btn") +
+          link("live", "Live courses", "btn") +
+          link("help", "Help Center", "link") +
+          '</div><p>Public catalog from <a class="link" href="https://www.satlab.us/">SATLAB.us ↗</a> · December 27, 2026. Open a course for full access on SATLAB.</p>' +
+          body;
       app.innerHTML = body
         ? '<div class="wrap section ' +
           (catalog ? "" : "narrow") +
           '">' +
           body +
           "</div>"
-        : home();
+        : studentHome();
       if (catalog) {
         format.value =
           page === "live" ? "Live" : page === "self" ? "Self-paced" : "";
@@ -1820,7 +2882,19 @@ ${Array.from({ length: 4 }, (_, j) => '<g transform="translate(-49 ' + (-32 + 31
       nav.classList.remove("open");
       menu.setAttribute("aria-expanded", "false");
     };
-    window.onhashchange = render;
+    window.onhashchange = () => {
+      app.classList.remove("refresh");
+      if (
+        document.startViewTransition &&
+        !matchMedia("(prefers-reduced-motion:reduce)").matches
+      )
+        document
+          .startViewTransition(() => render())
+          .ready.catch((e) => {
+            if (e.name !== "AbortError") console.warn(e);
+          });
+      else render();
+    };
     render();
   </script>
 </html>
